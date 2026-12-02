@@ -351,4 +351,158 @@ theorem percentYield_mul_le (actual theoretical : Nat) :
     percentYield actual theoretical * theoretical ≤ actual * 100 :=
   Nat.div_mul_le_self _ _
 
+/-! ## Problem 8: Electron shell capacity
+
+The maximum number of electrons in shell `n` (counting from `n = 1`)
+is `2n²`: the first shell holds 2, the second 8, the third 18, and
+the fourth 32 electrons.
+-/
+
+/-- The maximum number of electrons in shell `n`. -/
+def shellCapacity (n : Nat) : Nat :=
+  2 * n * n
+
+theorem shellCapacity_one : shellCapacity 1 = 2 := rfl
+
+theorem shellCapacity_two : shellCapacity 2 = 8 := rfl
+
+theorem shellCapacity_three : shellCapacity 3 = 18 := rfl
+
+theorem shellCapacity_four : shellCapacity 4 = 32 := rfl
+
+/-- Every shell from the first onward holds at least two electrons. -/
+theorem shellCapacity_pos (n : Nat) (h : 0 < n) : 0 < shellCapacity n := by
+  unfold shellCapacity
+  exact Nat.mul_pos (Nat.mul_pos (by decide) h) h
+
+/-- Shell capacities grow with the shell number: a higher shell holds
+at least as many electrons as a lower one. -/
+theorem shellCapacity_mono (a b : Nat) (h : a ≤ b) :
+    shellCapacity a ≤ shellCapacity b := by
+  unfold shellCapacity
+  exact Nat.mul_le_mul (Nat.mul_le_mul_left 2 h) h
+
+/-! ## Problem 9: Ion charge from protons and electrons
+
+The charge of an ion, in units of the elementary charge, is the
+number of protons minus the number of electrons:
+`charge = protons - electrons`. Equal counts give a neutral atom, more
+protons give a positive cation, and more electrons give a negative
+anion.
+-/
+
+/-- The charge of an atom or ion with the given proton and electron
+counts, in elementary charge units. -/
+def ionCharge (protons electrons : Nat) : Int :=
+  (protons : Int) - (electrons : Int)
+
+theorem ionCharge_neutral (n : Nat) : ionCharge n n = 0 := by
+  unfold ionCharge
+  simp
+
+theorem ionCharge_sodium : ionCharge 11 10 = 1 := rfl
+
+theorem ionCharge_chloride : ionCharge 17 18 = -1 := rfl
+
+theorem ionCharge_oxide : ionCharge 8 10 = -2 := rfl
+
+/-- Adding one electron lowers the charge by exactly one. -/
+theorem ionCharge_add_electron (protons electrons : Nat) :
+    ionCharge protons (electrons + 1) = ionCharge protons electrons - 1 := by
+  unfold ionCharge
+  push_cast
+  omega
+
+/-- An atom with more protons than electrons is positively charged. -/
+theorem ionCharge_pos (protons electrons : Nat) (h : electrons < protons) :
+    0 < ionCharge protons electrons := by
+  unfold ionCharge
+  have h2 : (electrons : Int) < (protons : Int) := by exact_mod_cast h
+  omega
+
+/-! ## Problem 10: Isotope mass number
+
+The mass number of an isotope is the total number of nucleons:
+`mass number = protons + neutrons`. Isotopes of one element share the
+proton count and differ in neutrons, so their mass numbers differ by
+exactly their neutron difference.
+-/
+
+/-- The mass number of a nucleus with the given proton and neutron
+counts. -/
+def massNumber (protons neutrons : Nat) : Nat :=
+  protons + neutrons
+
+theorem massNumber_carbon12 : massNumber 6 6 = 12 := rfl
+
+theorem massNumber_carbon14 : massNumber 6 8 = 14 := rfl
+
+theorem massNumber_oxygen16 : massNumber 8 8 = 16 := rfl
+
+theorem massNumber_uranium238 : massNumber 92 146 = 238 := rfl
+
+theorem massNumber_comm (protons neutrons : Nat) :
+    massNumber protons neutrons = massNumber neutrons protons :=
+  Nat.add_comm protons neutrons
+
+/-- The neutron count is the mass number minus the proton count. -/
+theorem massNumber_sub_protons (protons neutrons : Nat) :
+    massNumber protons neutrons - protons = neutrons :=
+  Nat.add_sub_cancel_left protons neutrons
+
+/-- Two isotopes with the same protons: the mass number difference is
+the neutron difference, when the second has at least as many neutrons. -/
+theorem massNumber_isotope_diff (protons n1 n2 : Nat) (h : n1 ≤ n2) :
+    massNumber protons n2 - massNumber protons n1 = n2 - n1 := by
+  unfold massNumber
+  omega
+
+/-! ## Problem 11: Periodic trend, group valence
+
+For the main groups, the number of valence electrons follows the group
+number: groups 1 and 2 have 1 and 2, and groups 13 to 18 have 3 to 8.
+An atom tends toward a full outer shell of 8, so the electrons still
+needed are `8 - valence`, which is 0 for a noble gas in group 18.
+-/
+
+/-- The valence electron count for a main group number. Groups outside
+1, 2, and 13 to 18 give 0 here, since this floor states no count for
+them. -/
+def valenceElectrons : Nat → Nat
+  | 1 => 1
+  | 2 => 2
+  | 13 => 3
+  | 14 => 4
+  | 15 => 5
+  | 16 => 6
+  | 17 => 7
+  | 18 => 8
+  | _ => 0
+
+/-- The electrons still needed to reach a full outer shell of 8. -/
+def electronsToOctet (group : Nat) : Nat :=
+  8 - valenceElectrons group
+
+theorem valence_group1 : valenceElectrons 1 = 1 := rfl
+
+theorem valence_group2 : valenceElectrons 2 = 2 := rfl
+
+theorem valence_group17 : valenceElectrons 17 = 7 := rfl
+
+theorem valence_group18 : valenceElectrons 18 = 8 := rfl
+
+theorem electronsToOctet_group18 : electronsToOctet 18 = 0 := rfl
+
+theorem electronsToOctet_group1 : electronsToOctet 1 = 7 := rfl
+
+theorem electronsToOctet_group17 : electronsToOctet 17 = 1 := rfl
+
+/-- Valence electrons plus the electrons still needed make a full
+outer shell of 8, for every main group with a stated count at most 8. -/
+theorem valence_add_toOctet (group : Nat)
+    (h : valenceElectrons group ≤ 8) :
+    valenceElectrons group + electronsToOctet group = 8 := by
+  unfold electronsToOctet
+  exact Nat.add_sub_cancel' h
+
 end Chemistry.Core
