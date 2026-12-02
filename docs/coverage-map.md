@@ -3,15 +3,15 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 1. Other Lean work covers 4. Neither covers (the gap) 45. Total 50.
+Counts: Science in Lean covers 4. Other Lean work covers 4. Neither covers (the gap) 42. Total 50.
 
 ## Units, amounts and formulas (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 1 | Mole and Avogadro count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 2 | Molar mass of a compound | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 3 | Empirical formula from shares | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 1 | Mole and Avogadro count | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02, avogadroNumber, particleCount, particleCount_one, particleCount_add, particleCount_div_avogadro |
+| 2 | Molar mass of a compound | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02, molarMass, molarMass_water, molarMass_carbonDioxide, molarMass_methane, molarMass_append |
+| 3 | Empirical formula from shares | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02, empiricalPair, empiricalTriple, empiricalPair_two_two, empiricalTriple_glucose, empiricalPair_fst_mul_gcd |
 | 4 | Concentration and dilution | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 5 | Balanced equation atom counts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 6 | Limiting reagent amount | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
