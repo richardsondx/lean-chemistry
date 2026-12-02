@@ -6,6 +6,16 @@
 
 Chemistry in Lean: checked definitions for elements, bonds, reactions, and amounts.
 
+## Where it sits
+
+| **UPSTREAM** · [Mathlib](https://github.com/leanprover-community/mathlib4) ↑ |
+| --- |
+| Mathlib gives the base: analysis and algebra, with thermodynamics math from Physics in Lean when it lands. This library builds on that base. |
+| **THIS PROGRAM** · [Science in Lean](https://github.com/richardsondx/science-in-lean) |
+| This library is one of the nine libraries of Science in Lean. The floor of chemistry comes first. |
+| **ADJACENT** · [Physics in Lean](https://github.com/richardsondx/physics-in-lean) → · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → · [lean-biology](https://github.com/richardsondx/lean-biology) → · [lean-materials-science](https://github.com/richardsondx/lean-materials-science) → |
+| Physics in Lean, Physlib, and CSLib cover physics and computer science. Biology and materials science build on chemistry. This library is separate from all of them. It builds the checked layer for elements, bonds, reactions, and amounts. |
+
 ## Part of Science in Lean
 
 This project is part of [Science in Lean](https://github.com/richardsondx/science-in-lean). Science in Lean builds the Lean libraries that the sciences need. Lean checks every definition in the program.
