@@ -1,0 +1,95 @@
+# Coverage map data: Chemistry
+
+Date: 2 Dec 2026.
+Repo: richardsondx/lean-chemistry.
+Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
+Counts: Science in Lean covers 1. Other Lean work covers 4. Neither covers (the gap) 45. Total 50.
+
+## Units, amounts and formulas (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 1 | Mole and Avogadro count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 2 | Molar mass of a compound | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 3 | Empirical formula from shares | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 4 | Concentration and dilution | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 5 | Balanced equation atom counts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 6 | Limiting reagent amount | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 7 | Percent yield | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Atomic structure and the periodic table (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 8 | Electron shell capacity | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 9 | Ion charge from protons and electrons | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 10 | Isotope mass number | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 11 | Periodic trend, group valence | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 12 | Atomic orbital shapes | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 13 | Photoelectron spectrum peaks | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 14 | Ionisation energy steps | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Bonding and molecular shape (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 15 | Bond pair counts, single, double, triple | Science in Lean covers | richardsondx/lean-chemistry, Floor.lean landed file, BondType.pairs with proved values for single and triple bonds |
+| 16 | Lewis structure octet count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 17 | VSEPR shape from electron domains | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 18 | Bond polarity from electronegativity | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 19 | Resonance forms count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 20 | Hybrid orbital count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 21 | Born-Haber lattice energy cycle | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Thermodynamics and equilibrium (8)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 22 | Ideal gas law | Other Lean work covers | Physlib, Thermodynamics.IdealGas module, module list checked at physlib.io on 2 Dec 2026 |
+| 23 | Enthalpy of reaction, Hess law | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 24 | Entropy change sign rules | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 25 | Gibbs energy and spontaneity | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 26 | Equilibrium constant from Gibbs energy | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 27 | Le Chatelier shift | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 28 | pH of a strong acid | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 29 | Buffer pH, Henderson-Hasselbalch | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Kinetics and electrochemistry (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 30 | Rate law order from data | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 31 | Half-life of a first order reaction | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 32 | Arrhenius temperature effect | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 33 | Catalyst and activation barrier | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 34 | Cell potential from half cells | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 35 | Electrolysis charge to moles | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 36 | Nernst equation shift | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Quantum and analytical chemistry (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 37 | Molecular orbital bond order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 38 | Lennard-Jones pair energy | Other Lean work covers | LeanLJ package, Lennard-Jones energies in periodic boundaries, arXiv paper 2505.09095, checked 2 Dec 2026 |
+| 39 | Spectroscopy selection rules | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 40 | Beer-Lambert absorbance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 41 | NMR signal splitting | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 42 | Mass spectrum isotope pattern | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 43 | Chromatography retention order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Organic, inorganic and surface chemistry (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 44 | Substitution versus elimination | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 45 | Coordination complex geometry | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 46 | Ligand field splitting order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 47 | Langmuir adsorption isotherm | Other Lean work covers | ATOMS Lab LeanChemicalTheories, Langmuir and BET adsorption formalised in Lean, AIChE 2022 record and ulam.ai survey, checked 2 Dec 2026 |
+| 48 | BET surface area from an isotherm | Other Lean work covers | LeanBET, verified BET analysis pipeline in Lean 4, Josephson lab paper record, checked 2 Dec 2026 |
+| 49 | Titration curve midpoint | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 50 | Polymer chain length average | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Counting rule
+
+Rule: ours means a landed Science in Lean library states the bench task or a recorded schema form of that bench task's class. Other Lean means a named Lean project outside Science in Lean holds a library start for that bench domain. Neither means the rest. Each problem sits in exactly one set. Source: the bench is defined by Science in Lean for this field, from COVERAGE-CHEMISTRY.md and standard textbook structure, 2 Dec 2026. There is no OpenRSI bench for this field, and no external bench is implied.
