@@ -26,9 +26,11 @@ The chart sorts the 50 bench problems for chemistry, in 7 subfields. Each proble
 - Other Lean work covers: 4 problems.
 - Neither covers (the gap): 45 problems.
 
+Who the other work is: Physlib, for the ideal gas law; the LeanLJ package, for Lennard-Jones pair energy; ATOMS Lab LeanChemicalTheories, for the Langmuir isotherm; and LeanBET, for BET surface area.
+
 ![Coverage chart: Chemistry in Lean, other Lean work, and the gap](docs/coverage-chart.png)
 
-Rule: ours means a landed library in this repo states the bench task or a recorded form of that task's class. The bench is ours: no external bench exists for this field. Full list: docs/coverage-map.md.
+Rule: ours means a landed library in this repo states the bench task or a recorded form of that task's class. The bench is ours: no external bench exists for this field. Full list: docs/coverage-map.md. Each problem in docs/coverage-map.md names its source.
 ## Part of Science in Lean
 
 This project is part of [Science in Lean](https://github.com/richardsondx/science-in-lean). Science in Lean builds the Lean libraries that the sciences need. Lean checks every definition in the program.
