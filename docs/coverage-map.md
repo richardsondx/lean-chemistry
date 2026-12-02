@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 8. Other Lean work covers 4. Neither covers (the gap) 38. Total 50.
+Counts: Science in Lean covers 12. Other Lean work covers 4. Neither covers (the gap) 34. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -21,10 +21,10 @@ Counts: Science in Lean covers 8. Other Lean work covers 4. Neither covers (the 
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 8 | Electron shell capacity | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 9 | Ion charge from protons and electrons | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 10 | Isotope mass number | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 11 | Periodic trend, group valence | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 8 | Electron shell capacity | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave3, shellCapacity, shellCapacity_one, shellCapacity_two, shellCapacity_three, shellCapacity_four, shellCapacity_pos, shellCapacity_mono |
+| 9 | Ion charge from protons and electrons | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave3, ionCharge, ionCharge_neutral, ionCharge_sodium, ionCharge_chloride, ionCharge_oxide, ionCharge_add_electron, ionCharge_pos |
+| 10 | Isotope mass number | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave3, massNumber, massNumber_carbon12, massNumber_carbon14, massNumber_oxygen16, massNumber_uranium238, massNumber_comm, massNumber_sub_protons, massNumber_isotope_diff |
+| 11 | Periodic trend, group valence | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave3, valenceElectrons, electronsToOctet, valence_group1, valence_group2, valence_group17, valence_group18, electronsToOctet_group18, valence_add_toOctet |
 | 12 | Atomic orbital shapes | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 13 | Photoelectron spectrum peaks | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 14 | Ionisation energy steps | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
