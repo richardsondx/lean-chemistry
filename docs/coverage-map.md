@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 4. Other Lean work covers 4. Neither covers (the gap) 42. Total 50.
+Counts: Science in Lean covers 8. Other Lean work covers 4. Neither covers (the gap) 38. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -12,10 +12,10 @@ Counts: Science in Lean covers 4. Other Lean work covers 4. Neither covers (the 
 | 1 | Mole and Avogadro count | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02, avogadroNumber, particleCount, particleCount_one, particleCount_add, particleCount_div_avogadro |
 | 2 | Molar mass of a compound | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02, molarMass, molarMass_water, molarMass_carbonDioxide, molarMass_methane, molarMass_append |
 | 3 | Empirical formula from shares | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02, empiricalPair, empiricalTriple, empiricalPair_two_two, empiricalTriple_glucose, empiricalPair_fst_mul_gcd |
-| 4 | Concentration and dilution | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 5 | Balanced equation atom counts | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 6 | Limiting reagent amount | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 7 | Percent yield | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 4 | Concentration and dilution | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave2, concentration, molesFromConcentration, dilutedConcentration, concentration_mul_volume, dilutedConcentration_mul_volume, dilutedConcentration_le |
+| 5 | Balanced equation atom counts | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave2, atomTotal, IsBalanced, atomTotal_append, isBalanced_scale, balanced_hydrogen_combustion_hydrogen, balanced_hydrogen_combustion_oxygen, balanced_methane_combustion_carbon, balanced_methane_combustion_hydrogen |
+| 6 | Limiting reagent amount | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave2, reactionExtent, productAmount, reactionExtent_mul_le_first, reactionExtent_mul_le_second, reactionExtent_eq_first |
+| 7 | Percent yield | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave2, percentYield, percentYield_perfect, percentYield_le_100, percentYield_mul_le |
 
 ## Atomic structure and the periodic table (7)
 
