@@ -1,0 +1,8 @@
+import Chemistry.Floor
+
+/-!
+# lean-chemistry
+
+This root file imports the floor for this library.
+Later phases add core and advanced files in dependency order.
+-/
