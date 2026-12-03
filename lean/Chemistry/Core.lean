@@ -1999,4 +1999,269 @@ theorem enthalpyWithCatalyst_eq (products reactants catalyst :
       reactionEnthalpy products reactants :=
   rfl
 
+
+/-! ## Problem 34: Cell potential from half cells
+
+The cell potential of a galvanic cell is the reduction potential of
+the cathode minus the reduction potential of the anode:
+`E cell = E cathode - E anode`. A positive cell potential means the
+cell reaction is spontaneous and the cell is galvanic, zero means
+equilibrium, and a negative value means the reaction needs an input.
+Potentials here are in millivolts, so copper is 340 and zinc is
+-760, and the zinc copper cell gives 1100 millivolts, 1.10 volts.
+-/
+
+/-- The cell potential from the two half cell reduction potentials,
+in millivolts: cathode minus anode. -/
+def cellPotential (cathode anode : Int) : Int :=
+  cathode - anode
+
+/-- The standard reduction potential of copper, in millivolts. -/
+def copperPotential : Int := 340
+
+/-- The standard reduction potential of zinc, in millivolts. -/
+def zincPotential : Int := -760
+
+/-- A cell is galvanic when its cell potential is positive. -/
+def IsGalvanic (cathode anode : Int) : Prop :=
+  0 < cellPotential cathode anode
+
+/-- The zinc copper cell: copper cathode at 340 and zinc anode at
+-760 give a cell potential of 1100 millivolts. -/
+theorem cellPotential_zinc_copper :
+    cellPotential copperPotential zincPotential = 1100 := rfl
+
+/-- The zinc copper cell is galvanic: its potential is positive. -/
+theorem isGalvanic_zinc_copper :
+    IsGalvanic copperPotential zincPotential := by
+  unfold IsGalvanic cellPotential copperPotential zincPotential
+  decide
+
+/-- A half cell against itself gives cell potential zero. -/
+theorem cellPotential_self (potential : Int) :
+    cellPotential potential potential = 0 := by
+  unfold cellPotential
+  simp
+
+/-- Reversing a cell negates its potential: the reversed cell
+potential is the negative of the forward one. -/
+theorem cellPotential_reverse (cathode anode : Int) :
+    cellPotential anode cathode = -cellPotential cathode anode := by
+  unfold cellPotential
+  omega
+
+/-- A cathode potential above the anode potential gives a positive
+cell potential, so the cell is galvanic. -/
+theorem cellPotential_pos_of_gt (cathode anode : Int)
+    (h : anode < cathode) :
+    0 < cellPotential cathode anode := by
+  unfold cellPotential
+  omega
+
+/-- Raising the cathode potential by any amount raises the cell
+potential by the same amount, with the anode fixed. -/
+theorem cellPotential_add_cathode (cathode anode extra : Int) :
+    cellPotential (cathode + extra) anode =
+      cellPotential cathode anode + extra := by
+  unfold cellPotential
+  omega
+
+/-! ## Problem 35: Electrolysis charge to moles
+
+In electrolysis the charge passed sets the amount deposited:
+`Q = n (electrons) × F`, where `F` is the Faraday constant, the
+charge of one mole of electrons, 96485 coulombs. So the moles of
+electrons are the charge divided by the Faraday constant, and the
+moles of a substance needing `z` electrons per formula unit are the
+charge divided by `z × F`.
+-/
+
+/-- The Faraday constant: the charge in coulombs of one mole of
+electrons. -/
+def faradayConstant : Nat := 96485
+
+/-- The moles of electrons carried by the given charge in
+coulombs: charge divided by the Faraday constant. -/
+def electronMoles (charge : Nat) : Nat :=
+  charge / faradayConstant
+
+/-- The moles deposited of a substance needing the given number of
+electrons per formula unit, from the given charge in coulombs. -/
+def depositedMoles (charge electronsPerUnit : Nat) : Nat :=
+  charge / (electronsPerUnit * faradayConstant)
+
+/-- A charge of 192970 coulombs carries exactly two moles of
+electrons. -/
+theorem electronMoles_example : electronMoles 192970 = 2 := rfl
+
+/-- A charge of 192970 coulombs deposits one mole of a substance
+needing two electrons per formula unit, as for copper ions. -/
+theorem depositedMoles_copper : depositedMoles 192970 2 = 1 := rfl
+
+/-- Twice that charge deposits two moles of the same substance. -/
+theorem depositedMoles_double : depositedMoles 385940 2 = 2 := rfl
+
+/-- The electron moles times the Faraday constant give back the
+charge, when the constant divides the charge evenly. -/
+theorem electronMoles_mul (charge : Nat)
+    (h : faradayConstant ∣ charge) :
+    electronMoles charge * faradayConstant = charge :=
+  Nat.div_mul_cancel h
+
+/-- The deposited moles times the electrons per unit times the
+Faraday constant never exceed the charge passed, so electrolysis
+never deposits more than the charge allows. -/
+theorem depositedMoles_mul_le (charge electronsPerUnit : Nat) :
+    depositedMoles charge electronsPerUnit *
+        (electronsPerUnit * faradayConstant) ≤ charge :=
+  Nat.div_mul_le_self charge _
+
+/-- The moles deposited never exceed the moles of electrons: each
+formula unit takes at least the charge of its electrons. -/
+theorem depositedMoles_le_electronMoles (charge electronsPerUnit : Nat)
+    (h : 1 ≤ electronsPerUnit) :
+    depositedMoles charge electronsPerUnit ≤ electronMoles charge := by
+  unfold depositedMoles electronMoles
+  apply Nat.div_le_div_left
+  · exact Nat.mul_le_mul_right faradayConstant h
+  · unfold faradayConstant; decide
+
+/-! ## Problem 36: Nernst equation shift
+
+The Nernst equation shifts a cell potential away from its standard
+value as the reaction quotient moves from one:
+`E = E standard - shift per power × k`, when the quotient is the
+power of ten `10^k`. At room temperature the shift per power is
+about 59 millivolts for a one electron reaction. A quotient above
+one, a positive power, lowers the potential, and a quotient below
+one raises it.
+-/
+
+/-- The Nernst potential in millivolts: the standard potential
+minus the shift per power of ten times the power of the reaction
+quotient. -/
+def nernstPotential (standardPotential shiftPerPower
+    quotientPower : Int) : Int :=
+  standardPotential - shiftPerPower * quotientPower
+
+/-- The room temperature Nernst shift per power of ten for a one
+electron reaction, in millivolts: about 59. -/
+def nernstShiftOneElectron : Int := 59
+
+/-- At quotient one, power zero, the Nernst potential is the
+standard potential: 1100 millivolts for the zinc copper cell. -/
+theorem nernstPotential_standard :
+    nernstPotential 1100 nernstShiftOneElectron 0 = 1100 := rfl
+
+/-- A quotient of ten, power one, lowers the zinc copper potential
+by 59 millivolts, to 1041. -/
+theorem nernstPotential_tenfold :
+    nernstPotential 1100 nernstShiftOneElectron 1 = 1041 := rfl
+
+/-- A quotient of a tenth, power minus one, raises the zinc copper
+potential by 59 millivolts, to 1159. -/
+theorem nernstPotential_tenth :
+    nernstPotential 1100 nernstShiftOneElectron (-1) = 1159 := rfl
+
+/-- Quotient one always gives the standard potential, for any
+shift per power. -/
+theorem nernstPotential_zero_power (standardPotential
+    shiftPerPower : Int) :
+    nernstPotential standardPotential shiftPerPower 0 =
+      standardPotential := by
+  unfold nernstPotential
+  simp
+
+/-- Raising the quotient by one power of ten lowers the Nernst
+potential by exactly the shift per power. -/
+theorem nernstPotential_add_power (standardPotential shiftPerPower
+    quotientPower : Int) :
+    nernstPotential standardPotential shiftPerPower
+        (quotientPower + 1) =
+      nernstPotential standardPotential shiftPerPower quotientPower -
+        shiftPerPower := by
+  unfold nernstPotential
+  rw [Int.mul_add, Int.mul_one]
+  omega
+
+/-- With a positive shift per power, a larger quotient power never
+raises the Nernst potential: the potential falls as the quotient
+grows. -/
+theorem nernstPotential_le_of_power_le (standardPotential
+    shiftPerPower a b : Int) (hshift : 0 ≤ shiftPerPower)
+    (h : a ≤ b) :
+    nernstPotential standardPotential shiftPerPower b ≤
+      nernstPotential standardPotential shiftPerPower a := by
+  unfold nernstPotential
+  have hmul : shiftPerPower * a ≤ shiftPerPower * b :=
+    Int.mul_le_mul_of_nonneg_left h hshift
+  omega
+
+/-! ## Problem 37: Molecular orbital bond order
+
+In molecular orbital theory the bond order is half the excess of
+bonding electrons over antibonding electrons:
+`bond order = (bonding - antibonding) / 2`. Dioxygen has 8 bonding
+and 4 antibonding electrons, so order 2, dinitrogen has 8 and 2,
+so order 3, dihydrogen has 2 and 0, so order 1, and dihelium has
+2 and 2, so order 0 and no bond.
+-/
+
+/-- Twice the molecular orbital bond order: bonding electrons
+minus antibonding electrons. -/
+def moBondOrderDoubled (bonding antibonding : Nat) : Nat :=
+  bonding - antibonding
+
+/-- The molecular orbital bond order: half the excess of bonding
+over antibonding electrons. -/
+def moBondOrder (bonding antibonding : Nat) : Nat :=
+  (bonding - antibonding) / 2
+
+/-- Dihydrogen, 2 bonding and 0 antibonding electrons, has bond
+order 1. -/
+theorem moBondOrder_hydrogen : moBondOrder 2 0 = 1 := rfl
+
+/-- Dioxygen, 8 bonding and 4 antibonding electrons, has bond
+order 2. -/
+theorem moBondOrder_oxygen : moBondOrder 8 4 = 2 := rfl
+
+/-- Dinitrogen, 8 bonding and 2 antibonding electrons, has bond
+order 3. -/
+theorem moBondOrder_nitrogen : moBondOrder 8 2 = 3 := rfl
+
+/-- Dihelium, 2 bonding and 2 antibonding electrons, has bond
+order 0: it forms no bond. -/
+theorem moBondOrder_helium : moBondOrder 2 2 = 0 := rfl
+
+/-- The doubled bond order plus the antibonding count gives back
+the bonding count, when antibonding does not exceed bonding. -/
+theorem moBondOrderDoubled_add_antibonding (bonding antibonding : Nat)
+    (h : antibonding ≤ bonding) :
+    moBondOrderDoubled bonding antibonding + antibonding = bonding :=
+  Nat.sub_add_cancel h
+
+/-- Twice the bond order is at most the doubled bond order, and
+equals it when the excess of bonding electrons is even. -/
+theorem moBondOrder_two_mul_le (bonding antibonding : Nat) :
+    2 * moBondOrder bonding antibonding ≤
+      moBondOrderDoubled bonding antibonding := by
+  unfold moBondOrder moBondOrderDoubled
+  omega
+
+/-- Adding a bonding electron pair, two bonding electrons, raises
+the bond order by exactly one, with antibonding fixed. -/
+theorem moBondOrder_add_bonding_pair (bonding antibonding : Nat)
+    (h : antibonding ≤ bonding) :
+    moBondOrder (bonding + 2) antibonding =
+      moBondOrder bonding antibonding + 1 := by
+  unfold moBondOrder
+  omega
+
+/-- The bond order never exceeds the bonding electron count. -/
+theorem moBondOrder_le_bonding (bonding antibonding : Nat) :
+    moBondOrder bonding antibonding ≤ bonding := by
+  unfold moBondOrder
+  omega
+
+
 end Chemistry.Core

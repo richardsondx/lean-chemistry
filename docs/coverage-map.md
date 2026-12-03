@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 32. Other Lean work covers 4. Neither covers (the gap) 14. Total 50.
+Counts: Science in Lean covers 36. Other Lean work covers 4. Neither covers (the gap) 10. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -62,15 +62,15 @@ Counts: Science in Lean covers 32. Other Lean work covers 4. Neither covers (the
 | 31 | Half-life of a first order reaction | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave8, lnTwoThousandths, halfLife, halfLife_example, halfLife_mul, amountAfterHalfLives, amountAfterHalfLives_zero, amountAfterHalfLives_one_example, amountAfterHalfLives_two_example, amountAfterHalfLives_one_halves, amountAfterHalfLives_le |
 | 32 | Arrhenius temperature effect | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave8, arrheniusExponent, arrheniusRate, arrheniusExponent_example, arrheniusExponent_double_temp, arrheniusRate_example, arrheniusRate_hotter_example, arrheniusExponent_le_of_temp_le, arrheniusRate_le_of_exponent_le, arrheniusRate_mono_temp |
 | 33 | Catalyst and activation barrier | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave8, catalysedActivationEnergy, catalysedExponent, catalysedRate, catalysedActivationEnergy_example, catalysedActivationEnergy_le, catalysedActivationEnergy_add_lowering, catalysedExponent_example, catalysedRate_example, catalysedExponent_le, catalysedRate_ge, enthalpyWithCatalyst, enthalpyWithCatalyst_eq |
-| 34 | Cell potential from half cells | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 35 | Electrolysis charge to moles | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 36 | Nernst equation shift | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 34 | Cell potential from half cells | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave9, cellPotential, copperPotential, zincPotential, IsGalvanic, cellPotential_zinc_copper, isGalvanic_zinc_copper, cellPotential_self, cellPotential_reverse, cellPotential_pos_of_gt, cellPotential_add_cathode |
+| 35 | Electrolysis charge to moles | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave9, faradayConstant, electronMoles, depositedMoles, electronMoles_example, depositedMoles_copper, depositedMoles_double, electronMoles_mul, depositedMoles_mul_le, depositedMoles_le_electronMoles |
+| 36 | Nernst equation shift | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave9, nernstPotential, nernstShiftOneElectron, nernstPotential_standard, nernstPotential_tenfold, nernstPotential_tenth, nernstPotential_zero_power, nernstPotential_add_power, nernstPotential_le_of_power_le |
 
 ## Quantum and analytical chemistry (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 37 | Molecular orbital bond order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 37 | Molecular orbital bond order | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave9, moBondOrderDoubled, moBondOrder, moBondOrder_hydrogen, moBondOrder_oxygen, moBondOrder_nitrogen, moBondOrder_helium, moBondOrderDoubled_add_antibonding, moBondOrder_two_mul_le, moBondOrder_add_bonding_pair, moBondOrder_le_bonding |
 | 38 | Lennard-Jones pair energy | Other Lean work covers | LeanLJ package, Lennard-Jones energies in periodic boundaries, arXiv paper 2505.09095, checked 2 Dec 2026 |
 | 39 | Spectroscopy selection rules | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 40 | Beer-Lambert absorbance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
