@@ -2914,4 +2914,211 @@ theorem isStrongField_carbonMonoxide :
 
 theorem isStrongField_aqua : isStrongField .aqua = false := rfl
 
+/-! ## Problem 49: Titration curve midpoint
+
+When a weak acid is titrated with a strong base, the midpoint of
+the titration is the point where the volume of base added is
+exactly half the equivalence volume. At that point half the acid
+has been neutralised, so the acid remaining and the conjugate
+base formed are present in equal amounts. Their ratio is 1, the
+logarithm term of the Henderson-Hasselbalch equation is 0, and
+the pH at the midpoint equals the pKa of the acid. Here pH and
+pKa are stated in hundredths, as in the buffer problem above.
+-/
+
+/-- The midpoint volume of a titration: half the equivalence
+volume. -/
+def titrationMidpointVolume (equivalenceVolume : Nat) : Nat :=
+  equivalenceVolume / 2
+
+/-- Whether an added volume is the midpoint of a titration with
+the given equivalence volume: it is, exactly when twice the
+added volume is the equivalence volume. -/
+def IsTitrationMidpoint (addedVolume equivalenceVolume : Nat) : Prop :=
+  2 * addedVolume = equivalenceVolume
+
+/-- The pH at the titration midpoint, in hundredths: the buffer
+pH at base to acid ratio `10⁰`, since the acid and its conjugate
+base are present in equal amounts there. -/
+def midpointPHHundredths (pKaHundredths : Int) : Int :=
+  bufferPHHundredths pKaHundredths 0
+
+/-- A titration with equivalence volume 24 has midpoint
+volume 12. -/
+theorem titrationMidpointVolume_example :
+    titrationMidpointVolume 24 = 12 := rfl
+
+/-- A titration with equivalence volume 40 has midpoint
+volume 20. -/
+theorem titrationMidpointVolume_forty :
+    titrationMidpointVolume 40 = 20 := rfl
+
+/-- The midpoint of a titration with equivalence volume `2 * n`
+is exactly `n`: half of twice a volume is the volume. -/
+theorem titrationMidpointVolume_double (n : Nat) :
+    titrationMidpointVolume (2 * n) = n := by
+  unfold titrationMidpointVolume
+  omega
+
+/-- The midpoint volume is never more than the equivalence
+volume. -/
+theorem titrationMidpointVolume_le (equivalenceVolume : Nat) :
+    titrationMidpointVolume equivalenceVolume ≤ equivalenceVolume :=
+  Nat.div_le_self equivalenceVolume 2
+
+/-- The midpoint volume of a titration with equivalence volume
+`2 * n` really is a midpoint: twice it is the equivalence
+volume. -/
+theorem isTitrationMidpoint_midpointVolume (n : Nat) :
+    IsTitrationMidpoint (titrationMidpointVolume (2 * n)) (2 * n) := by
+  unfold IsTitrationMidpoint
+  rw [titrationMidpointVolume_double]
+
+/-- A titration has only one midpoint volume: any two midpoint
+volumes for the same equivalence volume are equal. -/
+theorem titrationMidpoint_unique (a b equivalenceVolume : Nat)
+    (ha : IsTitrationMidpoint a equivalenceVolume)
+    (hb : IsTitrationMidpoint b equivalenceVolume) : a = b := by
+  unfold IsTitrationMidpoint at ha hb
+  omega
+
+/-- At the midpoint of an acetic acid titration the pH is 4.76,
+the pKa of acetic acid, stated as 476 hundredths. -/
+theorem midpointPHHundredths_acetic :
+    midpointPHHundredths aceticAcidPKaHundredths = 476 := rfl
+
+/-- At the midpoint of any weak acid titration the pH equals
+the pKa of the acid: the equal amounts of acid and conjugate
+base make the logarithm term zero. -/
+theorem midpointPHHundredths_eq_pKa (pKaHundredths : Int) :
+    midpointPHHundredths pKaHundredths = pKaHundredths :=
+  bufferPHHundredths_eq_pKa_of_equal pKaHundredths
+
+/-! ## Problem 50: Polymer chain length average
+
+A polymer sample holds chains of many different lengths. The
+number average chain length spreads the total monomer units
+over the number of chains: `average = total units / chains`.
+A distribution here is a list of `(chain count, chain length)`
+pairs, one pair per length present. The weight average chain
+length weights each length by the units it holds, so longer
+chains count for more: it is the sum of `count × length²` over
+the total units. For a homopolymer the number average molar
+mass is the number average chain length times the monomer mass.
+-/
+
+/-- The total number of chains in a distribution of
+`(chain count, chain length)` pairs. -/
+def totalChains : List (Nat × Nat) → Nat
+  | [] => 0
+  | (count, _) :: rest => count + totalChains rest
+
+/-- The total monomer units in a distribution: each length
+weighted by how many chains have it. -/
+def totalMonomerUnits : List (Nat × Nat) → Nat
+  | [] => 0
+  | (count, length) :: rest => count * length + totalMonomerUnits rest
+
+/-- The sum of `count × length²` over a distribution: the
+numerator of the weight average chain length. -/
+def totalSquaredUnits : List (Nat × Nat) → Nat
+  | [] => 0
+  | (count, length) :: rest =>
+      count * length * length + totalSquaredUnits rest
+
+/-- The number average chain length: the total monomer units
+divided by the number of chains. -/
+def numberAverageChainLength (distribution : List (Nat × Nat)) : Nat :=
+  totalMonomerUnits distribution / totalChains distribution
+
+/-- The weight average chain length: the squared total divided
+by the total monomer units, so longer chains count for more. -/
+def weightAverageChainLength (distribution : List (Nat × Nat)) : Nat :=
+  totalSquaredUnits distribution / totalMonomerUnits distribution
+
+/-- The number average molar mass of a homopolymer: the number
+average chain length times the mass of one monomer unit. -/
+def numberAverageMolarMass (distribution : List (Nat × Nat))
+    (monomerMass : Nat) : Nat :=
+  numberAverageChainLength distribution * monomerMass
+
+/-- An example distribution: two chains of length 10 and two
+chains of length 20. -/
+def examplePolymerDistribution : List (Nat × Nat) := [(2, 10), (2, 20)]
+
+/-- The example distribution holds 4 chains. -/
+theorem totalChains_example :
+    totalChains examplePolymerDistribution = 4 := rfl
+
+/-- The example distribution holds 60 monomer units. -/
+theorem totalMonomerUnits_example :
+    totalMonomerUnits examplePolymerDistribution = 60 := rfl
+
+/-- The number average chain length of the example distribution
+is 15: 60 units over 4 chains. -/
+theorem numberAverageChainLength_example :
+    numberAverageChainLength examplePolymerDistribution = 15 := rfl
+
+/-- The weight average chain length of the example distribution
+is 16: 1000 squared units over 60 units, rounded down. -/
+theorem weightAverageChainLength_example :
+    weightAverageChainLength examplePolymerDistribution = 16 := rfl
+
+/-- With monomer mass 100, the example distribution has number
+average molar mass 1500. -/
+theorem numberAverageMolarMass_example :
+    numberAverageMolarMass examplePolymerDistribution 100 = 1500 := rfl
+
+/-- Chain counts add when distributions are combined. -/
+theorem totalChains_append (xs ys : List (Nat × Nat)) :
+    totalChains (xs ++ ys) = totalChains xs + totalChains ys := by
+  induction xs with
+  | nil => simp [totalChains]
+  | cons p rest ih =>
+    obtain ⟨count, length⟩ := p
+    simp [totalChains, ih, Nat.add_assoc]
+
+/-- Monomer unit totals add when distributions are combined. -/
+theorem totalMonomerUnits_append (xs ys : List (Nat × Nat)) :
+    totalMonomerUnits (xs ++ ys) =
+      totalMonomerUnits xs + totalMonomerUnits ys := by
+  induction xs with
+  | nil => simp [totalMonomerUnits]
+  | cons p rest ih =>
+    obtain ⟨count, length⟩ := p
+    simp [totalMonomerUnits, ih, Nat.add_assoc]
+
+/-- A uniform sample, where every chain has the same length, has
+number average chain length exactly that length. -/
+theorem numberAverageChainLength_uniform (n length : Nat)
+    (hn : 0 < n) :
+    numberAverageChainLength [(n, length)] = length := by
+  have hu : totalMonomerUnits [(n, length)] = n * length := rfl
+  have hc : totalChains [(n, length)] = n := rfl
+  unfold numberAverageChainLength
+  rw [hu, hc, Nat.mul_comm n length]
+  exact Nat.mul_div_cancel length hn
+
+/-- A uniform sample also has weight average chain length
+exactly that length: the two averages agree when all chains
+match. -/
+theorem weightAverageChainLength_uniform (n length : Nat)
+    (hn : 0 < n) (hl : 0 < length) :
+    weightAverageChainLength [(n, length)] = length := by
+  have hs : totalSquaredUnits [(n, length)] = (n * length) * length :=
+    rfl
+  have hu : totalMonomerUnits [(n, length)] = n * length := rfl
+  unfold weightAverageChainLength
+  rw [hs, hu, Nat.mul_comm (n * length) length]
+  exact Nat.mul_div_cancel length (Nat.mul_pos hn hl)
+
+/-- A uniform homopolymer sample has number average molar mass
+exactly the chain length times the monomer mass. -/
+theorem numberAverageMolarMass_uniform (n length monomerMass : Nat)
+    (hn : 0 < n) :
+    numberAverageMolarMass [(n, length)] monomerMass =
+      length * monomerMass := by
+  unfold numberAverageMolarMass
+  rw [numberAverageChainLength_uniform n length hn]
+
 end Chemistry.Core

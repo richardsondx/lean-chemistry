@@ -22,9 +22,9 @@ Chemistry in Lean libraries: 1. This repo is the first library for this field in
 
 The chart sorts the 50 bench problems for chemistry, in 7 subfields. Each problem sits in exactly one set.
 
-- Chemistry in Lean covers: 44 problems.
+- Chemistry in Lean covers: 46 problems.
 - Other Lean work covers: 4 problems.
-- Neither covers (the gap): 2 problems.
+- Neither covers (the gap): 0 problems.
 
 Who the other work is: Physlib, for the ideal gas law; the LeanLJ package, for Lennard-Jones pair energy; ATOMS Lab LeanChemicalTheories, for the Langmuir isotherm; and LeanBET, for BET surface area.
 
