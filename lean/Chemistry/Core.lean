@@ -2264,4 +2264,347 @@ theorem moBondOrder_le_bonding (bonding antibonding : Nat) :
   omega
 
 
+/-! ## Problem 39: Spectroscopy selection rules
+
+An electric dipole transition between two atomic states is allowed
+only when the orbital angular momentum number changes by exactly
+one: `Δl = ±1`. The magnetic number may stay the same or change by
+one: `Δm = 0 or ±1`, and it may not change by two or more. So an
+`s` to `p` transition (`l` 0 to 1) and a `p` to `d` transition
+(`l` 1 to 2) are allowed, while `s` to `d` (`l` 0 to 2) and `p` to
+`p` (`l` 1 to 1) are forbidden.
+-/
+
+/-- Whether a change of the orbital angular momentum number from
+`initial` to `final` obeys the selection rule `Δl = ±1`: the two
+values differ by exactly one. -/
+def deltaLAllowed (initial final : Nat) : Bool :=
+  final == initial + 1 || initial == final + 1
+
+/-- Whether a change of the magnetic number from `initial` to
+`final` obeys the selection rule `Δm = 0 or ±1`: the signed change
+is -1, 0, or 1. -/
+def deltaMAllowed (initial final : Int) : Bool :=
+  final - initial == 0 || final - initial == 1 || final - initial == -1
+
+/-- Whether a transition obeys both spectroscopy selection rules:
+the orbital change obeys `Δl = ±1` and the magnetic change obeys
+`Δm = 0 or ±1`. -/
+def transitionAllowed (lInitial lFinal : Nat) (mInitial mFinal : Int) :
+    Bool :=
+  deltaLAllowed lInitial lFinal && deltaMAllowed mInitial mFinal
+
+/-- An `s` to `p` transition, `l` 0 to 1, obeys the `Δl` rule. -/
+theorem deltaLAllowed_s_p : deltaLAllowed 0 1 = true := rfl
+
+/-- A `p` to `d` transition, `l` 1 to 2, obeys the `Δl` rule. -/
+theorem deltaLAllowed_p_d : deltaLAllowed 1 2 = true := rfl
+
+/-- A `d` to `p` transition, `l` 2 to 1, obeys the `Δl` rule: the
+change is -1, which is also allowed. -/
+theorem deltaLAllowed_d_p : deltaLAllowed 2 1 = true := rfl
+
+/-- An `s` to `d` transition, `l` 0 to 2, is forbidden: the change
+is two, not one. -/
+theorem deltaLAllowed_s_d : deltaLAllowed 0 2 = false := rfl
+
+/-- A `p` to `p` transition, `l` 1 to 1, is forbidden: the change
+is zero, not one. -/
+theorem deltaLAllowed_p_p : deltaLAllowed 1 1 = false := rfl
+
+/-- An unchanged magnetic number obeys the `Δm` rule. -/
+theorem deltaMAllowed_same (m : Int) : deltaMAllowed m m = true := by
+  unfold deltaMAllowed
+  simp
+
+/-- A magnetic change of one obeys the `Δm` rule, and a change of
+two does not. -/
+theorem deltaMAllowed_one : deltaMAllowed 0 1 = true := rfl
+
+theorem deltaMAllowed_two : deltaMAllowed 0 2 = false := rfl
+
+/-- A full allowed example: `l` 0 to 1 with magnetic number 0 to 0
+obeys both selection rules. -/
+theorem transitionAllowed_s_p_example :
+    transitionAllowed 0 1 0 0 = true := rfl
+
+/-- A full forbidden example: `l` 0 to 2 fails the `Δl` rule, so
+the transition is forbidden whatever the magnetic change is. -/
+theorem transitionAllowed_s_d_example :
+    transitionAllowed 0 2 0 1 = false := rfl
+
+/-- The `Δl` rule stated as an if and only if: the change is
+allowed exactly when the final value is one above the initial
+value or one below it. -/
+theorem deltaLAllowed_iff (initial final : Nat) :
+    deltaLAllowed initial final = true ↔
+      final = initial + 1 ∨ initial = final + 1 := by
+  unfold deltaLAllowed
+  simp [Bool.or_eq_true]
+
+/-- The `Δl` rule does not depend on the direction of the
+transition: swapping the initial and final values leaves the
+verdict unchanged. -/
+theorem deltaLAllowed_comm (initial final : Nat) :
+    deltaLAllowed initial final = deltaLAllowed final initial := by
+  unfold deltaLAllowed
+  exact Bool.or_comm _ _
+
+/-! ## Problem 40: Beer-Lambert absorbance
+
+The Beer-Lambert law says the absorbance of a sample is the molar
+absorptivity times the concentration times the path length:
+`A = ε c l`. Absorbance has no units. Doubling the concentration
+or doubling the path length doubles the absorbance, and a sample
+with no absorbing substance, or no path through it, has absorbance
+zero. The quantities here are stated in whole scaled units chosen
+so the products are exact.
+-/
+
+/-- The absorbance of a sample from its molar absorptivity, its
+concentration, and the path length through it: `A = ε c l`. -/
+def absorbance (molarAbsorptivity concentration pathLength : Nat) :
+    Nat :=
+  molarAbsorptivity * concentration * pathLength
+
+/-- A sample with absorptivity 100, concentration 2, and path
+length 1 has absorbance 200 in these scaled units. -/
+theorem absorbance_example : absorbance 100 2 1 = 200 := rfl
+
+/-- A sample with absorptivity 50, concentration 3, and path
+length 2 has absorbance 300. -/
+theorem absorbance_example_two : absorbance 50 3 2 = 300 := rfl
+
+/-- A sample with no absorbing substance has absorbance zero,
+whatever the absorptivity and path length. -/
+theorem absorbance_zero_concentration (molarAbsorptivity
+    pathLength : Nat) :
+    absorbance molarAbsorptivity 0 pathLength = 0 := by
+  unfold absorbance
+  simp
+
+/-- A sample with zero path length has absorbance zero. -/
+theorem absorbance_zero_path (molarAbsorptivity concentration : Nat) :
+    absorbance molarAbsorptivity concentration 0 = 0 := by
+  unfold absorbance
+  simp
+
+/-- Doubling the concentration doubles the absorbance, with the
+absorptivity and path length fixed. -/
+theorem absorbance_double_concentration (molarAbsorptivity
+    concentration pathLength : Nat) :
+    absorbance molarAbsorptivity (2 * concentration) pathLength =
+      2 * absorbance molarAbsorptivity concentration pathLength := by
+  unfold absorbance
+  ac_rfl
+
+/-- Doubling the path length doubles the absorbance, with the
+absorptivity and concentration fixed. -/
+theorem absorbance_double_path (molarAbsorptivity concentration
+    pathLength : Nat) :
+    absorbance molarAbsorptivity concentration (2 * pathLength) =
+      2 * absorbance molarAbsorptivity concentration pathLength := by
+  unfold absorbance
+  ac_rfl
+
+/-- Absorbance grows with concentration: a concentration at most
+another gives an absorbance at most the other absorbance, with the
+absorptivity and path length fixed. -/
+theorem absorbance_mono_concentration (molarAbsorptivity a b
+    pathLength : Nat) (h : a ≤ b) :
+    absorbance molarAbsorptivity a pathLength ≤
+      absorbance molarAbsorptivity b pathLength := by
+  unfold absorbance
+  exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h)
+
+/-- Absorbance grows with path length: a path at most another
+gives an absorbance at most the other absorbance. -/
+theorem absorbance_mono_path (molarAbsorptivity concentration a b :
+    Nat) (h : a ≤ b) :
+    absorbance molarAbsorptivity concentration a ≤
+      absorbance molarAbsorptivity concentration b := by
+  unfold absorbance
+  exact Nat.mul_le_mul_left _ h
+
+/-- The absorbance factors as absorptivity times concentration
+times path, in any grouping: the three factors may be regrouped
+freely. -/
+theorem absorbance_mul_comm (molarAbsorptivity concentration
+    pathLength : Nat) :
+    absorbance molarAbsorptivity concentration pathLength =
+      concentration * pathLength * molarAbsorptivity := by
+  unfold absorbance
+  ac_rfl
+
+/-! ## Problem 41: NMR signal splitting
+
+In proton NMR a signal is split by the equivalent neighbouring
+protons on the next atom. With `n` such neighbours the signal has
+`n + 1` peaks: no neighbours give a single peak, a singlet, one
+neighbour gives two peaks, a doublet, two give three, a triplet,
+and three give four, a quartet. More neighbours give more peaks,
+so the peak count grows with the neighbour count.
+-/
+
+/-- The multiplicity names for the common NMR splitting counts,
+plus a fallback for larger counts. -/
+inductive NmrMultiplicity where
+  | singlet | doublet | triplet | quartet | multiplet
+  deriving DecidableEq, Repr
+
+/-- The number of peaks in an NMR signal split by the given number
+of equivalent neighbouring protons: the `n + 1` rule. -/
+def nmrPeakCount (neighbours : Nat) : Nat :=
+  neighbours + 1
+
+/-- The multiplicity name for a signal split by the given number
+of equivalent neighbouring protons. -/
+def nmrMultiplicity : Nat → NmrMultiplicity
+  | 0 => .singlet
+  | 1 => .doublet
+  | 2 => .triplet
+  | 3 => .quartet
+  | _ => .multiplet
+
+/-- No neighbouring protons: a singlet with one peak. -/
+theorem nmrPeakCount_singlet : nmrPeakCount 0 = 1 := rfl
+
+theorem nmrMultiplicity_singlet : nmrMultiplicity 0 = .singlet := rfl
+
+/-- One neighbouring proton: a doublet with two peaks. -/
+theorem nmrPeakCount_doublet : nmrPeakCount 1 = 2 := rfl
+
+theorem nmrMultiplicity_doublet : nmrMultiplicity 1 = .doublet := rfl
+
+/-- Two neighbouring protons: a triplet with three peaks, as for
+a methyl group next to a methylene group. -/
+theorem nmrPeakCount_triplet : nmrPeakCount 2 = 3 := rfl
+
+theorem nmrMultiplicity_triplet : nmrMultiplicity 2 = .triplet := rfl
+
+/-- Three neighbouring protons: a quartet with four peaks. -/
+theorem nmrPeakCount_quartet : nmrPeakCount 3 = 4 := rfl
+
+theorem nmrMultiplicity_quartet : nmrMultiplicity 3 = .quartet := rfl
+
+/-- Every NMR signal has at least one peak, however many
+neighbours split it. -/
+theorem nmrPeakCount_pos (neighbours : Nat) :
+    0 < nmrPeakCount neighbours := by
+  unfold nmrPeakCount
+  omega
+
+/-- The peak count grows with the neighbour count: neighbours at
+most another give peaks at most the other peak count. -/
+theorem nmrPeakCount_mono (a b : Nat) (h : a ≤ b) :
+    nmrPeakCount a ≤ nmrPeakCount b := by
+  unfold nmrPeakCount
+  omega
+
+/-- One more neighbouring proton adds exactly one more peak. -/
+theorem nmrPeakCount_succ (neighbours : Nat) :
+    nmrPeakCount (neighbours + 1) = nmrPeakCount neighbours + 1 := by
+  unfold nmrPeakCount
+  omega
+
+/-- The neighbour count is read back from the peak count by
+subtracting one: the peak count minus one is the neighbour count,
+which restates the `n + 1` rule as an exact recovery. -/
+theorem nmrPeakCount_sub_one (neighbours : Nat) :
+    nmrPeakCount neighbours - 1 = neighbours :=
+  Nat.add_sub_cancel neighbours 1
+
+/-! ## Problem 42: Mass spectrum isotope pattern
+
+Isotopes give a mass spectrum its pattern of peaks two mass units
+apart. Chlorine is about three parts chlorine-35 to one part
+chlorine-37, so a molecule with one chlorine has an `M` peak of
+relative height 3 and an `M + 2` peak of relative height 1.
+Bromine is about one part bromine-79 to one part bromine-81, so a
+molecule with one bromine has `M` and `M + 2` peaks of equal
+height 1. Carbon-13, about 11 parts in a thousand per carbon, gives
+an `M + 1` peak whose height grows with the carbon count.
+-/
+
+/-- The relative height of the chlorine isotope peak at the given
+offset from the main peak: 3 at offset 0 for chlorine-35, 1 at
+offset 2 for chlorine-37, and 0 at every other offset. -/
+def chlorinePeakHeight : Nat → Nat
+  | 0 => 3
+  | 2 => 1
+  | _ => 0
+
+/-- The relative height of the bromine isotope peak at the given
+offset from the main peak: 1 at offset 0 for bromine-79, 1 at
+offset 2 for bromine-81, and 0 at every other offset. -/
+def brominePeakHeight : Nat → Nat
+  | 0 => 1
+  | 2 => 1
+  | _ => 0
+
+/-- The mass of the isotope peak at the given offset from a
+molecule of the given main mass: the main mass plus the offset. -/
+def isotopePeakMass (molecularMass offset : Nat) : Nat :=
+  molecularMass + offset
+
+/-- The relative height of the carbon-13 `M + 1` peak, in parts
+per thousand, for a molecule with the given number of carbons:
+about 11 per carbon. -/
+def carbon13PeakPerThousand (carbons : Nat) : Nat :=
+  carbons * 11
+
+/-- The chlorine `M` peak has relative height 3. -/
+theorem chlorinePeakHeight_main : chlorinePeakHeight 0 = 3 := rfl
+
+/-- The chlorine `M + 2` peak has relative height 1. -/
+theorem chlorinePeakHeight_plus_two : chlorinePeakHeight 2 = 1 := rfl
+
+/-- Chlorine gives no peak at offset 1. -/
+theorem chlorinePeakHeight_one : chlorinePeakHeight 1 = 0 := rfl
+
+/-- The chlorine `M` peak is exactly three times the `M + 2`
+peak: the 3 to 1 isotope ratio. -/
+theorem chlorinePeakHeight_ratio :
+    chlorinePeakHeight 0 = 3 * chlorinePeakHeight 2 := rfl
+
+/-- The two chlorine peaks together have relative height 4. -/
+theorem chlorinePeakHeight_total :
+    chlorinePeakHeight 0 + chlorinePeakHeight 2 = 4 := rfl
+
+/-- The bromine `M` and `M + 2` peaks have equal height: the 1 to
+1 isotope ratio. -/
+theorem brominePeakHeight_equal :
+    brominePeakHeight 0 = brominePeakHeight 2 := rfl
+
+theorem brominePeakHeight_main : brominePeakHeight 0 = 1 := rfl
+
+theorem brominePeakHeight_plus_two : brominePeakHeight 2 = 1 := rfl
+
+/-- A molecule of main mass 50 with one chlorine has its `M` peak
+at mass 50 and its `M + 2` peak at mass 52. -/
+theorem isotopePeakMass_chlorine_main : isotopePeakMass 50 0 = 50 := rfl
+
+theorem isotopePeakMass_chlorine_plus_two :
+    isotopePeakMass 50 2 = 52 := rfl
+
+/-- The peak mass grows with the offset: an offset at most another
+gives a peak mass at most the other peak mass. -/
+theorem isotopePeakMass_mono (molecularMass a b : Nat) (h : a ≤ b) :
+    isotopePeakMass molecularMass a ≤ isotopePeakMass molecularMass b := by
+  unfold isotopePeakMass
+  omega
+
+/-- Six carbons give a carbon-13 `M + 1` peak of 66 parts per
+thousand, as for a six carbon molecule. -/
+theorem carbon13PeakPerThousand_six : carbon13PeakPerThousand 6 = 66 :=
+  rfl
+
+/-- The carbon-13 peak grows with the carbon count: carbons at
+most another give a peak at most the other peak. -/
+theorem carbon13PeakPerThousand_mono (a b : Nat) (h : a ≤ b) :
+    carbon13PeakPerThousand a ≤ carbon13PeakPerThousand b := by
+  unfold carbon13PeakPerThousand
+  exact Nat.mul_le_mul_right 11 h
+
+
 end Chemistry.Core
