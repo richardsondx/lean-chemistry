@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 28. Other Lean work covers 4. Neither covers (the gap) 18. Total 50.
+Counts: Science in Lean covers 32. Other Lean work covers 4. Neither covers (the gap) 14. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -58,10 +58,10 @@ Counts: Science in Lean covers 28. Other Lean work covers 4. Neither covers (the
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 30 | Rate law order from data | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 31 | Half-life of a first order reaction | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 32 | Arrhenius temperature effect | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 33 | Catalyst and activation barrier | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 30 | Rate law order from data | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave8, rateLaw, rateLawTwo, overallOrder, rateLaw_firstOrder_example, rateLaw_secondOrder_example, overallOrder_example, rateLaw_zero_order, rateLaw_doubling, rateLaw_doubling_first, doublingFactor, doublingFactor_zero, doublingFactor_one, doublingFactor_two, OrderMatchesDoubling, orderMatchesDoubling_first, orderMatchesDoubling_second, orderMatchesDoubling_zero, doubledRate_eq_two_mul |
+| 31 | Half-life of a first order reaction | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave8, lnTwoThousandths, halfLife, halfLife_example, halfLife_mul, amountAfterHalfLives, amountAfterHalfLives_zero, amountAfterHalfLives_one_example, amountAfterHalfLives_two_example, amountAfterHalfLives_one_halves, amountAfterHalfLives_le |
+| 32 | Arrhenius temperature effect | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave8, arrheniusExponent, arrheniusRate, arrheniusExponent_example, arrheniusExponent_double_temp, arrheniusRate_example, arrheniusRate_hotter_example, arrheniusExponent_le_of_temp_le, arrheniusRate_le_of_exponent_le, arrheniusRate_mono_temp |
+| 33 | Catalyst and activation barrier | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave8, catalysedActivationEnergy, catalysedExponent, catalysedRate, catalysedActivationEnergy_example, catalysedActivationEnergy_le, catalysedActivationEnergy_add_lowering, catalysedExponent_example, catalysedRate_example, catalysedExponent_le, catalysedRate_ge, enthalpyWithCatalyst, enthalpyWithCatalyst_eq |
 | 34 | Cell potential from half cells | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 35 | Electrolysis charge to moles | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 36 | Nernst equation shift | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
