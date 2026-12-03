@@ -1046,4 +1046,300 @@ theorem pOrbitalsUsed_le (domains : Nat) :
     pOrbitalsUsed domains ≤ domains :=
   Nat.sub_le domains 1
 
+/-! ## Problem 21: Born-Haber lattice energy cycle
+
+The Born-Haber cycle builds an ionic compound from its elements in
+steps: sublimation of the metal, dissociation of the nonmetal,
+ionisation of the metal, and electron attachment to the nonmetal.
+Those steps plus the lattice formation energy, the energy released
+when the gas ions form the solid, add up to the enthalpy of
+formation of the compound. So the lattice formation energy is the
+formation enthalpy minus the sum of the other steps:
+`lattice = formation - (sublimation + dissociation + ionisation +
+electron affinity)`. All energies here are in kilojoules per mole,
+and electron affinities are stated with their sign, so an exothermic
+attachment is negative.
+-/
+
+/-- The lattice formation energy from a Born-Haber cycle: the
+formation enthalpy minus the sum of the sublimation, dissociation,
+ionisation, and electron affinity steps, all in kilojoules per mole. -/
+def latticeFormationEnergy (formation sublimation dissociation
+    ionisation electronAffinity : Int) : Int :=
+  formation - (sublimation + dissociation + ionisation + electronAffinity)
+
+/-- The sum of the non-lattice steps of a Born-Haber cycle. -/
+def bornHaberStepTotal (sublimation dissociation ionisation
+    electronAffinity : Int) : Int :=
+  sublimation + dissociation + ionisation + electronAffinity
+
+/-- Sodium chloride: formation -411, sublimation 107, dissociation
+122 (half the chlorine bond energy), ionisation 496, and electron
+affinity -349 give a lattice formation energy of -787 kilojoules
+per mole. -/
+theorem latticeFormationEnergy_sodiumChloride :
+    latticeFormationEnergy (-411) 107 122 496 (-349) = -787 := rfl
+
+/-- Potassium chloride: formation -436, sublimation 89, dissociation
+122, ionisation 419, and electron affinity -349 give a lattice
+formation energy of -717 kilojoules per mole. -/
+theorem latticeFormationEnergy_potassiumChloride :
+    latticeFormationEnergy (-436) 89 122 419 (-349) = -717 := rfl
+
+/-- The cycle closes: the lattice formation energy plus the other
+steps gives back the formation enthalpy, for any step values. -/
+theorem latticeFormation_add_steps (formation sublimation dissociation
+    ionisation electronAffinity : Int) :
+    latticeFormationEnergy formation sublimation dissociation ionisation
+        electronAffinity +
+      bornHaberStepTotal sublimation dissociation ionisation
+        electronAffinity = formation := by
+  unfold latticeFormationEnergy bornHaberStepTotal
+  omega
+
+/-- A more exothermic formation enthalpy, with the other steps
+fixed, gives a more exothermic lattice formation energy: raising
+the formation enthalpy by any amount raises the lattice energy by
+the same amount. -/
+theorem latticeFormationEnergy_add_formation (formation sublimation
+    dissociation ionisation electronAffinity extra : Int) :
+    latticeFormationEnergy (formation + extra) sublimation dissociation
+        ionisation electronAffinity =
+      latticeFormationEnergy formation sublimation dissociation ionisation
+        electronAffinity + extra := by
+  unfold latticeFormationEnergy
+  omega
+
+/-- The lattice formation energy of sodium chloride is negative, so
+forming the solid from its gas ions releases energy. -/
+theorem latticeFormationEnergy_sodiumChloride_neg :
+    latticeFormationEnergy (-411) 107 122 496 (-349) < 0 := by decide
+
+/-! ## Problem 23: Enthalpy of reaction, Hess law
+
+Hess's law says the enthalpy change of a reaction is the same
+whatever route is taken, so the enthalpy changes of steps that add
+up to a reaction add up to the reaction enthalpy. The reaction
+enthalpy is also the formation enthalpies of the products minus
+the formation enthalpies of the reactants:
+`ΔH = Σ formation (products) - Σ formation (reactants)`. All
+enthalpies here are in kilojoules per mole.
+-/
+
+/-- The total enthalpy change of a list of reaction steps: the sum
+of the step enthalpy changes, in kilojoules per mole. -/
+def hessStepTotal : List Int → Int
+  | [] => 0
+  | step :: rest => step + hessStepTotal rest
+
+/-- The enthalpy of reaction from formation enthalpies: the total
+for the products minus the total for the reactants. -/
+def reactionEnthalpy (products reactants : Int) : Int :=
+  products - reactants
+
+/-- Steps of -300 and 120 and -45 add to a total of -225. -/
+theorem hessStepTotal_example :
+    hessStepTotal [-300, 120, -45] = -225 := rfl
+
+/-- Methane combustion: the products carbon dioxide at -394 and two
+waters at -286 each total -966, and the reactants methane at -75
+and oxygen at 0 total -75, so the reaction enthalpy is -891
+kilojoules per mole. -/
+theorem reactionEnthalpy_methaneCombustion :
+    reactionEnthalpy (-966) (-75) = -891 := rfl
+
+/-- A reaction with equal product and reactant formation totals has
+reaction enthalpy zero. -/
+theorem reactionEnthalpy_self (total : Int) :
+    reactionEnthalpy total total = 0 := by
+  unfold reactionEnthalpy
+  simp
+
+/-- Joining two lists of steps adds their totals: enthalpy changes
+add when step lists are combined, which is Hess's law for routes. -/
+theorem hessStepTotal_append (xs ys : List Int) :
+    hessStepTotal (xs ++ ys) = hessStepTotal xs + hessStepTotal ys := by
+  induction xs with
+  | nil => simp [hessStepTotal]
+  | cons step rest ih => simp [hessStepTotal, ih]; omega
+
+/-- The enthalpy of reaction stated as a Hess route: forming the
+products from the elements and then unforming the reactants is a
+route whose total is the reaction enthalpy. -/
+theorem reactionEnthalpy_eq_hessRoute (products reactants : Int) :
+    hessStepTotal [products, -reactants] =
+      reactionEnthalpy products reactants := by
+  simp only [hessStepTotal, reactionEnthalpy, Int.add_zero, Int.sub_eq_add_neg]
+
+/-- An exothermic reaction has negative reaction enthalpy exactly
+when the product formation total is below the reactant total. -/
+theorem reactionEnthalpy_neg_of_lt (products reactants : Int)
+    (h : products < reactants) :
+    reactionEnthalpy products reactants < 0 := by
+  unfold reactionEnthalpy
+  omega
+
+/-! ## Problem 24: Entropy change sign rules
+
+The entropy change of a reaction is the entropy of the products
+minus the entropy of the reactants: `ΔS = S (products) - S
+(reactants)`. Its sign follows the disorder change: it is positive
+when the products hold more entropy, as when the number of gas
+moles grows, negative when they hold less, as when gas moles
+shrink, and zero when the two sides match. Entropies here are in
+joules per mole per kelvin.
+-/
+
+/-- The three signs an entropy change can have. -/
+inductive EntropyChangeSign where
+  | increase | decrease | noChange
+  deriving DecidableEq, Repr
+
+/-- The entropy change of a reaction: product entropy minus
+reactant entropy. -/
+def entropyChange (products reactants : Int) : Int :=
+  products - reactants
+
+/-- The sign of an entropy change, read from the product and
+reactant entropies. -/
+def entropyChangeSign (products reactants : Int) : EntropyChangeSign :=
+  if reactants < products then .increase
+  else if products < reactants then .decrease
+  else .noChange
+
+/-- The sign predicted by the gas mole counts alone: more gas moles
+in the products means an entropy increase, fewer means a decrease,
+and the same number means no change by this rule. -/
+def gasMoleEntropySign (productGasMoles reactantGasMoles : Nat) :
+    EntropyChangeSign :=
+  if reactantGasMoles < productGasMoles then .increase
+  else if productGasMoles < reactantGasMoles then .decrease
+  else .noChange
+
+/-- Products at 400 against reactants at 250 give an entropy change
+of 150. -/
+theorem entropyChange_example : entropyChange 400 250 = 150 := rfl
+
+theorem entropyChangeSign_increase_example :
+    entropyChangeSign 400 250 = .increase := by decide
+
+theorem entropyChangeSign_decrease_example :
+    entropyChangeSign 250 400 = .decrease := by decide
+
+theorem entropyChangeSign_noChange_example :
+    entropyChangeSign 300 300 = .noChange := by decide
+
+/-- Ammonia synthesis turns four gas moles into two, so the gas
+mole rule predicts an entropy decrease. -/
+theorem gasMoleEntropySign_ammoniaSynthesis :
+    gasMoleEntropySign 2 4 = .decrease := by decide
+
+/-- A decomposition turning one gas mole into two predicts an
+entropy increase. -/
+theorem gasMoleEntropySign_decomposition :
+    gasMoleEntropySign 2 1 = .increase := by decide
+
+/-- When the products hold more entropy, the entropy change is
+positive. -/
+theorem entropyChange_pos_of_lt (products reactants : Int)
+    (h : reactants < products) : 0 < entropyChange products reactants := by
+  unfold entropyChange
+  omega
+
+/-- When the products hold less entropy, the entropy change is
+negative. -/
+theorem entropyChange_neg_of_lt (products reactants : Int)
+    (h : products < reactants) : entropyChange products reactants < 0 := by
+  unfold entropyChange
+  omega
+
+/-- Equal entropies on the two sides give an entropy change of
+zero and the no change sign. -/
+theorem entropyChangeSign_eq (total : Int) :
+    entropyChangeSign total total = .noChange := by
+  unfold entropyChangeSign
+  simp
+
+/-! ## Problem 25: Gibbs energy and spontaneity
+
+The Gibbs energy change of a reaction at a fixed temperature is
+`ΔG = ΔH - T ΔS`, from the enthalpy change, the temperature, and
+the entropy change. A negative Gibbs energy means the reaction is
+spontaneous at that temperature, zero means it sits at equilibrium,
+and a positive value means it is not spontaneous. Enthalpy here is
+in kilojoules per mole, and the entropy change is stated in units
+chosen so that temperature times entropy is also in kilojoules
+per mole.
+-/
+
+/-- The three spontaneity outcomes the Gibbs energy sign names. -/
+inductive Spontaneity where
+  | spontaneous | nonspontaneous | equilibrium
+  deriving DecidableEq, Repr
+
+/-- The Gibbs energy change: enthalpy change minus temperature
+times entropy change. -/
+def gibbsEnergy (enthalpy temperature entropy : Int) : Int :=
+  enthalpy - temperature * entropy
+
+/-- A reaction is spontaneous when its Gibbs energy change is
+negative. -/
+def IsSpontaneous (enthalpy temperature entropy : Int) : Prop :=
+  gibbsEnergy enthalpy temperature entropy < 0
+
+/-- The spontaneity outcome read from the enthalpy change, the
+temperature, and the entropy change. -/
+def spontaneity (enthalpy temperature entropy : Int) : Spontaneity :=
+  if gibbsEnergy enthalpy temperature entropy < 0 then .spontaneous
+  else if gibbsEnergy enthalpy temperature entropy = 0 then .equilibrium
+  else .nonspontaneous
+
+/-- An exothermic reaction with an entropy increase, enthalpy -100,
+temperature 10, and entropy 2, has Gibbs energy -120. -/
+theorem gibbsEnergy_example : gibbsEnergy (-100) 10 2 = -120 := rfl
+
+theorem spontaneity_spontaneous_example :
+    spontaneity (-100) 10 2 = .spontaneous := by decide
+
+/-- An endothermic reaction with the same entropy term, enthalpy
+100, temperature 10, and entropy 2, has Gibbs energy 80 and is not
+spontaneous. -/
+theorem gibbsEnergy_nonspontaneous_example :
+    gibbsEnergy 100 10 2 = 80 := rfl
+
+theorem spontaneity_nonspontaneous_example :
+    spontaneity 100 10 2 = .nonspontaneous := by decide
+
+/-- When the enthalpy change equals temperature times entropy
+change, the Gibbs energy is zero and the reaction is at
+equilibrium. -/
+theorem gibbsEnergy_eq_zero_of_eq (enthalpy temperature entropy : Int)
+    (h : enthalpy = temperature * entropy) :
+    gibbsEnergy enthalpy temperature entropy = 0 := by
+  unfold gibbsEnergy
+  omega
+
+theorem spontaneity_equilibrium_example :
+    spontaneity 20 10 2 = .equilibrium := by decide
+
+/-- A negative enthalpy change with a positive temperature and a
+positive entropy change is always spontaneous: both terms of the
+Gibbs energy push it below zero. -/
+theorem isSpontaneous_of_neg_pos (enthalpy temperature entropy : Int)
+    (hH : enthalpy < 0) (hT : 0 < temperature) (hS : 0 < entropy) :
+    IsSpontaneous enthalpy temperature entropy := by
+  unfold IsSpontaneous gibbsEnergy
+  have hprod : 0 < temperature * entropy := Int.mul_pos hT hS
+  omega
+
+/-- Raising the temperature of a reaction with a positive entropy
+change never raises its Gibbs energy. -/
+theorem gibbsEnergy_le_of_temp_le (enthalpy t1 t2 entropy : Int)
+    (hT : t1 ≤ t2) (hS : 0 ≤ entropy) :
+    gibbsEnergy enthalpy t2 entropy ≤ gibbsEnergy enthalpy t1 entropy := by
+  unfold gibbsEnergy
+  have hmul : t1 * entropy ≤ t2 * entropy :=
+    Int.mul_le_mul_of_nonneg_right hT hS
+  omega
+
 end Chemistry.Core
