@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 36. Other Lean work covers 4. Neither covers (the gap) 10. Total 50.
+Counts: Science in Lean covers 40. Other Lean work covers 4. Neither covers (the gap) 6. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -72,10 +72,10 @@ Counts: Science in Lean covers 36. Other Lean work covers 4. Neither covers (the
 |---|---|---|---|
 | 37 | Molecular orbital bond order | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave9, moBondOrderDoubled, moBondOrder, moBondOrder_hydrogen, moBondOrder_oxygen, moBondOrder_nitrogen, moBondOrder_helium, moBondOrderDoubled_add_antibonding, moBondOrder_two_mul_le, moBondOrder_add_bonding_pair, moBondOrder_le_bonding |
 | 38 | Lennard-Jones pair energy | Other Lean work covers | LeanLJ package, Lennard-Jones energies in periodic boundaries, arXiv paper 2505.09095, checked 2 Dec 2026 |
-| 39 | Spectroscopy selection rules | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 40 | Beer-Lambert absorbance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 41 | NMR signal splitting | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 42 | Mass spectrum isotope pattern | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 39 | Spectroscopy selection rules | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03, deltaLAllowed, deltaMAllowed, transitionAllowed, deltaLAllowed_s_p, deltaLAllowed_p_d, deltaLAllowed_s_d, deltaLAllowed_p_p, deltaMAllowed_same, deltaMAllowed_one, transitionAllowed_s_p_example, transitionAllowed_s_d_example, deltaLAllowed_iff, deltaLAllowed_comm |
+| 40 | Beer-Lambert absorbance | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03, absorbance, absorbance_example, absorbance_example_two, absorbance_zero_concentration, absorbance_zero_path, absorbance_double_concentration, absorbance_double_path, absorbance_mono_concentration, absorbance_mono_path, absorbance_mul_comm |
+| 41 | NMR signal splitting | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03, nmrPeakCount, nmrMultiplicity, nmrPeakCount_singlet, nmrMultiplicity_singlet, nmrPeakCount_doublet, nmrPeakCount_triplet, nmrPeakCount_quartet, nmrMultiplicity_quartet, nmrPeakCount_pos, nmrPeakCount_mono, nmrPeakCount_succ, nmrPeakCount_sub_one |
+| 42 | Mass spectrum isotope pattern | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03, chlorinePeakHeight, brominePeakHeight, isotopePeakMass, carbon13PeakPerThousand, chlorinePeakHeight_main, chlorinePeakHeight_plus_two, chlorinePeakHeight_ratio, chlorinePeakHeight_total, brominePeakHeight_equal, isotopePeakMass_chlorine_main, isotopePeakMass_chlorine_plus_two, isotopePeakMass_mono, carbon13PeakPerThousand_six, carbon13PeakPerThousand_mono |
 | 43 | Chromatography retention order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
 ## Organic, inorganic and surface chemistry (7)
