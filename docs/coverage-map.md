@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 12. Other Lean work covers 4. Neither covers (the gap) 34. Total 50.
+Counts: Science in Lean covers 16. Other Lean work covers 4. Neither covers (the gap) 30. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -25,16 +25,16 @@ Counts: Science in Lean covers 12. Other Lean work covers 4. Neither covers (the
 | 9 | Ion charge from protons and electrons | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave3, ionCharge, ionCharge_neutral, ionCharge_sodium, ionCharge_chloride, ionCharge_oxide, ionCharge_add_electron, ionCharge_pos |
 | 10 | Isotope mass number | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave3, massNumber, massNumber_carbon12, massNumber_carbon14, massNumber_oxygen16, massNumber_uranium238, massNumber_comm, massNumber_sub_protons, massNumber_isotope_diff |
 | 11 | Periodic trend, group valence | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave3, valenceElectrons, electronsToOctet, valence_group1, valence_group2, valence_group17, valence_group18, electronsToOctet_group18, valence_add_toOctet |
-| 12 | Atomic orbital shapes | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 13 | Photoelectron spectrum peaks | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 14 | Ionisation energy steps | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 12 | Atomic orbital shapes | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave4, orbitalCount, subshellCapacity, orbitalCount_s, orbitalCount_p, orbitalCount_d, orbitalCount_f, subshellCapacity_s, subshellCapacity_p, subshellCapacity_d, subshellCapacity_f, orbitalCount_pos, subshellCapacity_eq |
+| 13 | Photoelectron spectrum peaks | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave4, pesPeakCount, pesTotalElectrons, pesPeakCount_neon, pesTotalElectrons_neon, pesTotalElectrons_carbon, pesPeakCount_sodium, pesTotalElectrons_sodium, pesPeakCount_append, pesTotalElectrons_append |
+| 14 | Ionisation energy steps | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave4, electronsRemaining, valenceRemaining, isInnerRemoval, ionisationJumpStep, isInnerRemoval_sodium_first, isInnerRemoval_sodium_second, isInnerRemoval_magnesium_third, ionisationJumpStep_sodium, ionisationJumpStep_magnesium, isInnerRemoval_jumpStep, valenceRemaining_all, electronsRemaining_all |
 
 ## Bonding and molecular shape (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
 | 15 | Bond pair counts, single, double, triple | Science in Lean covers | richardsondx/lean-chemistry, Floor.lean landed file, BondType.pairs with proved values for single and triple bonds |
-| 16 | Lewis structure octet count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 16 | Lewis structure octet count | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave4, lewisElectronsAround, HasOctet, hydrogenElectronsAround, hasOctet_water_oxygen, hasOctet_methane_carbon, hasOctet_ammonia_nitrogen, hydrogenElectronsAround_one, lewisElectronsAround_comm, hasOctet_of_pairs_four, lewisElectronsAround_zero |
 | 17 | VSEPR shape from electron domains | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 18 | Bond polarity from electronegativity | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 19 | Resonance forms count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |

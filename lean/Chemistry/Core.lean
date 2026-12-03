@@ -505,4 +505,231 @@ theorem valence_add_toOctet (group : Nat)
   unfold electronsToOctet
   exact Nat.add_sub_cancel' h
 
+/-! ## Problem 12: Atomic orbital shapes
+
+Orbitals are grouped by the angular momentum number `l`: `l = 0` is
+the s shape, `l = 1` is p, `l = 2` is d, and `l = 3` is f. A subshell
+of angular momentum `l` holds `2l + 1` orbitals, one for each magnetic
+number from `-l` to `l`, and each orbital holds two electrons, so the
+subshell capacity is `2 × (2l + 1)`: s holds 2, p holds 6, d holds 10,
+and f holds 14 electrons.
+-/
+
+/-- The number of orbitals in a subshell of angular momentum `l`. -/
+def orbitalCount (l : Nat) : Nat :=
+  2 * l + 1
+
+/-- The maximum number of electrons in a subshell of angular momentum
+`l`: two electrons in each of its orbitals. -/
+def subshellCapacity (l : Nat) : Nat :=
+  2 * orbitalCount l
+
+theorem orbitalCount_s : orbitalCount 0 = 1 := rfl
+
+theorem orbitalCount_p : orbitalCount 1 = 3 := rfl
+
+theorem orbitalCount_d : orbitalCount 2 = 5 := rfl
+
+theorem orbitalCount_f : orbitalCount 3 = 7 := rfl
+
+theorem subshellCapacity_s : subshellCapacity 0 = 2 := rfl
+
+theorem subshellCapacity_p : subshellCapacity 1 = 6 := rfl
+
+theorem subshellCapacity_d : subshellCapacity 2 = 10 := rfl
+
+theorem subshellCapacity_f : subshellCapacity 3 = 14 := rfl
+
+/-- Every subshell holds at least one orbital. -/
+theorem orbitalCount_pos (l : Nat) : 0 < orbitalCount l := by
+  unfold orbitalCount
+  omega
+
+/-- The subshell capacity in closed form: `2 × (2l + 1) = 4l + 2`. -/
+theorem subshellCapacity_eq (l : Nat) :
+    subshellCapacity l = 4 * l + 2 := by
+  unfold subshellCapacity orbitalCount
+  omega
+
+/-! ## Problem 13: Photoelectron spectrum peaks
+
+A photoelectron spectrum has one peak for each occupied subshell.
+The area of a peak is proportional to the number of electrons in that
+subshell, so the peak areas, read as electron counts, add up to the
+total electron count of the atom. A spectrum here is a list of the
+electron counts of the occupied subshells, one entry per peak.
+-/
+
+/-- The number of peaks in a photoelectron spectrum: one peak for
+each occupied subshell in the list. -/
+def pesPeakCount : List Nat → Nat
+  | [] => 0
+  | _ :: rest => 1 + pesPeakCount rest
+
+/-- The total electron count read from a photoelectron spectrum: the
+sum of the peak areas, each stated as an electron count. -/
+def pesTotalElectrons : List Nat → Nat
+  | [] => 0
+  | count :: rest => count + pesTotalElectrons rest
+
+/-- Neon has configuration 1s² 2s² 2p⁶: its spectrum has 3 peaks. -/
+theorem pesPeakCount_neon : pesPeakCount [2, 2, 6] = 3 := rfl
+
+/-- The peak areas of neon add up to its 10 electrons. -/
+theorem pesTotalElectrons_neon : pesTotalElectrons [2, 2, 6] = 10 := rfl
+
+/-- Carbon has configuration 1s² 2s² 2p²: 3 peaks and 6 electrons. -/
+theorem pesTotalElectrons_carbon : pesTotalElectrons [2, 2, 2] = 6 := rfl
+
+/-- Sodium has configuration 1s² 2s² 2p⁶ 3s¹: 4 peaks and
+11 electrons. -/
+theorem pesPeakCount_sodium : pesPeakCount [2, 2, 6, 1] = 4 := rfl
+
+theorem pesTotalElectrons_sodium :
+    pesTotalElectrons [2, 2, 6, 1] = 11 := rfl
+
+/-- Joining two spectra adds their peak counts: peaks add when
+subshell lists are combined. -/
+theorem pesPeakCount_append (xs ys : List Nat) :
+    pesPeakCount (xs ++ ys) = pesPeakCount xs + pesPeakCount ys := by
+  induction xs with
+  | nil => simp [pesPeakCount]
+  | cons c rest ih => simp [pesPeakCount, ih, Nat.add_assoc]
+
+/-- Joining two spectra adds their electron totals. -/
+theorem pesTotalElectrons_append (xs ys : List Nat) :
+    pesTotalElectrons (xs ++ ys) =
+      pesTotalElectrons xs + pesTotalElectrons ys := by
+  induction xs with
+  | nil => simp [pesTotalElectrons]
+  | cons c rest ih => simp [pesTotalElectrons, ih, Nat.add_assoc]
+
+/-! ## Problem 14: Ionisation energy steps
+
+Successive ionisation energies remove electrons one at a time. The
+removals of the valence electrons take comparatively little energy,
+and the removal after the last valence electron, which takes an
+electron from an inner shell, shows the large step up in energy. So
+for an atom with `v` valence electrons, removals `1` to `v` are
+valence removals and every removal from step `v + 1` on is an inner
+removal.
+-/
+
+/-- The electrons left after `removed` electrons have been taken from
+an atom that started with `total` electrons. -/
+def electronsRemaining (total removed : Nat) : Nat :=
+  total - removed
+
+/-- The valence electrons left after `removed` removals, while the
+removals are still within the valence shell. -/
+def valenceRemaining (valence removed : Nat) : Nat :=
+  valence - removed
+
+/-- Whether removal number `step` (counting from 1) takes an inner
+electron: it does exactly when the step passes the valence count. -/
+def isInnerRemoval (valence step : Nat) : Bool :=
+  valence < step
+
+/-- The step at which the large ionisation energy jump appears: the
+first inner removal, right after the valence count. -/
+def ionisationJumpStep (valence : Nat) : Nat :=
+  valence + 1
+
+/-- Sodium has one valence electron: its first removal is a valence
+removal, not an inner removal. -/
+theorem isInnerRemoval_sodium_first : isInnerRemoval 1 1 = false := rfl
+
+/-- Sodium's second removal takes an inner electron, which is its
+large ionisation energy step. -/
+theorem isInnerRemoval_sodium_second : isInnerRemoval 1 2 = true := rfl
+
+/-- Magnesium has two valence electrons: its first two removals are
+valence removals and its third is an inner removal. -/
+theorem isInnerRemoval_magnesium_third : isInnerRemoval 2 3 = true := rfl
+
+theorem ionisationJumpStep_sodium : ionisationJumpStep 1 = 2 := rfl
+
+theorem ionisationJumpStep_magnesium : ionisationJumpStep 2 = 3 := rfl
+
+/-- The jump step is always an inner removal: the removal at step
+`valence + 1` takes an inner electron, for every valence count. -/
+theorem isInnerRemoval_jumpStep (valence : Nat) :
+    isInnerRemoval valence (ionisationJumpStep valence) = true := by
+  unfold isInnerRemoval ionisationJumpStep
+  simp
+
+/-- Once every valence electron is removed, no valence electrons
+remain. -/
+theorem valenceRemaining_all (valence : Nat) :
+    valenceRemaining valence valence = 0 :=
+  Nat.sub_self valence
+
+/-- Removing all the electrons leaves none. -/
+theorem electronsRemaining_all (total : Nat) :
+    electronsRemaining total total = 0 :=
+  Nat.sub_self total
+
+/-! ## Problem 16: Lewis structure octet count
+
+In a Lewis structure the electrons around an atom are the shared
+electrons of its bond pairs plus the electrons of its lone pairs:
+each pair, bonding or lone, places two electrons around the atom.
+The atom satisfies the octet rule when that count is 8, as for the
+oxygen of water with two bond pairs and two lone pairs, the carbon
+of methane with four bond pairs, and the nitrogen of ammonia with
+three bond pairs and one lone pair. Hydrogen instead follows the
+duet rule: one bond pair gives it two electrons.
+-/
+
+/-- The electrons around an atom with the given numbers of bond pairs
+and lone pairs: two electrons for each pair of either kind. -/
+def lewisElectronsAround (bondPairs lonePairs : Nat) : Nat :=
+  2 * bondPairs + 2 * lonePairs
+
+/-- An atom satisfies the octet rule when eight electrons sit around
+it in its Lewis structure. -/
+def HasOctet (bondPairs lonePairs : Nat) : Prop :=
+  lewisElectronsAround bondPairs lonePairs = 8
+
+/-- The electrons around a hydrogen atom: two for each of its bond
+pairs, with the duet count of 2 reached at one bond pair. -/
+def hydrogenElectronsAround (bondPairs : Nat) : Nat :=
+  2 * bondPairs
+
+/-- The oxygen of water, with two bond pairs and two lone pairs, has
+a full octet. -/
+theorem hasOctet_water_oxygen : HasOctet 2 2 := rfl
+
+/-- The carbon of methane, with four bond pairs and no lone pairs,
+has a full octet. -/
+theorem hasOctet_methane_carbon : HasOctet 4 0 := rfl
+
+/-- The nitrogen of ammonia, with three bond pairs and one lone pair,
+has a full octet. -/
+theorem hasOctet_ammonia_nitrogen : HasOctet 3 1 := rfl
+
+/-- A hydrogen atom with one bond pair holds its duet of two
+electrons. -/
+theorem hydrogenElectronsAround_one : hydrogenElectronsAround 1 = 2 := rfl
+
+/-- Bond pairs and lone pairs count the same toward the electrons
+around an atom: swapping the two counts leaves the total unchanged. -/
+theorem lewisElectronsAround_comm (bondPairs lonePairs : Nat) :
+    lewisElectronsAround bondPairs lonePairs =
+      lewisElectronsAround lonePairs bondPairs := by
+  unfold lewisElectronsAround
+  rw [Nat.add_comm]
+
+/-- Any atom whose bond pairs and lone pairs add up to four pairs has
+a full octet. -/
+theorem hasOctet_of_pairs_four (bondPairs lonePairs : Nat)
+    (h : bondPairs + lonePairs = 4) :
+    HasOctet bondPairs lonePairs := by
+  unfold HasOctet lewisElectronsAround
+  omega
+
+/-- The electrons around an atom with no pairs at all is zero, so an
+unbonded atom with no lone pairs falls short of the octet. -/
+theorem lewisElectronsAround_zero : lewisElectronsAround 0 0 = 0 := rfl
+
 end Chemistry.Core
