@@ -732,4 +732,318 @@ theorem hasOctet_of_pairs_four (bondPairs lonePairs : Nat)
 unbonded atom with no lone pairs falls short of the octet. -/
 theorem lewisElectronsAround_zero : lewisElectronsAround 0 0 = 0 := rfl
 
+/-! ## Problem 17: VSEPR shape from electron domains
+
+In VSEPR theory the shape of a molecule is set by its electron
+domains: the bond pairs and lone pairs around the central atom repel
+each other and spread out. Two domains give a linear shape, three
+domains with no lone pair give a trigonal planar shape, and four
+domains with no lone pair give a tetrahedral shape. A lone pair
+squeezes the bonded atoms closer: four domains with one lone pair
+give a trigonal pyramidal shape, as in ammonia, and four domains
+with two lone pairs give a bent shape, as in water.
+-/
+
+/-- The electron domains around a central atom: its bond pairs plus
+its lone pairs. -/
+def electronDomains (bondPairs lonePairs : Nat) : Nat :=
+  bondPairs + lonePairs
+
+/-- The molecular shapes named by VSEPR theory for the common domain
+counts, plus a fallback for counts this floor does not name. -/
+inductive VseprShape where
+  | linear | trigonalPlanar | bent | tetrahedral | trigonalPyramidal
+  | trigonalBipyramidal | seesaw | octahedral | otherShape
+  deriving DecidableEq, Repr
+
+/-- The VSEPR shape for the given numbers of bond pairs and lone
+pairs around the central atom. -/
+def vseprShape : Nat → Nat → VseprShape
+  | 2, 0 => .linear
+  | 3, 0 => .trigonalPlanar
+  | 2, 1 => .bent
+  | 4, 0 => .tetrahedral
+  | 3, 1 => .trigonalPyramidal
+  | 2, 2 => .bent
+  | 5, 0 => .trigonalBipyramidal
+  | 4, 1 => .seesaw
+  | 6, 0 => .octahedral
+  | _, _ => .otherShape
+
+/-- The ideal bond angle in whole degrees for each named shape: the
+textbook values 180 for linear, 120 for trigonal planar, about 109
+for tetrahedral, about 107 for trigonal pyramidal, about 104 for
+bent, and 90 for octahedral. Shapes with more than one angle, and
+the fallback, state 0 here. -/
+def idealBondAngle : VseprShape → Nat
+  | .linear => 180
+  | .trigonalPlanar => 120
+  | .bent => 104
+  | .tetrahedral => 109
+  | .trigonalPyramidal => 107
+  | .trigonalBipyramidal => 0
+  | .seesaw => 0
+  | .octahedral => 90
+  | .otherShape => 0
+
+/-- Carbon dioxide has two bond pairs and no lone pairs on carbon:
+two domains, a linear shape, and a bond angle of 180 degrees. -/
+theorem vseprShape_carbonDioxide : vseprShape 2 0 = .linear := rfl
+
+theorem idealBondAngle_carbonDioxide :
+    idealBondAngle (vseprShape 2 0) = 180 := rfl
+
+/-- Boron trifluoride has three bond pairs and no lone pairs on
+boron: a trigonal planar shape. -/
+theorem vseprShape_boronTrifluoride :
+    vseprShape 3 0 = .trigonalPlanar := rfl
+
+/-- Methane has four bond pairs and no lone pairs on carbon: a
+tetrahedral shape with ideal angle about 109 degrees. -/
+theorem vseprShape_methane : vseprShape 4 0 = .tetrahedral := rfl
+
+theorem idealBondAngle_methane :
+    idealBondAngle (vseprShape 4 0) = 109 := rfl
+
+/-- Ammonia has three bond pairs and one lone pair on nitrogen: a
+trigonal pyramidal shape. -/
+theorem vseprShape_ammonia : vseprShape 3 1 = .trigonalPyramidal := rfl
+
+/-- Water has two bond pairs and two lone pairs on oxygen: a bent
+shape. -/
+theorem vseprShape_water : vseprShape 2 2 = .bent := rfl
+
+/-- Sulfur hexafluoride has six bond pairs and no lone pairs on
+sulfur: an octahedral shape. -/
+theorem vseprShape_sulfurHexafluoride : vseprShape 6 0 = .octahedral := rfl
+
+/-- Bond pairs and lone pairs count the same toward the domain
+total: swapping the two counts leaves the total unchanged. -/
+theorem electronDomains_comm (bondPairs lonePairs : Nat) :
+    electronDomains bondPairs lonePairs =
+      electronDomains lonePairs bondPairs :=
+  Nat.add_comm bondPairs lonePairs
+
+/-- A central atom with no lone pairs has exactly as many domains as
+bond pairs. -/
+theorem electronDomains_no_lone (bondPairs : Nat) :
+    electronDomains bondPairs 0 = bondPairs :=
+  Nat.add_zero bondPairs
+
+/-! ## Problem 18: Bond polarity from electronegativity
+
+A bond between two atoms is polar when the atoms pull the shared
+electrons unequally. The pull is measured by electronegativity, and
+the rule reads the difference of the two values: a difference under
+0.5 is a nonpolar covalent bond, a difference from 0.5 up to 1.7 is
+a polar covalent bond, and a larger difference is an ionic bond.
+Electronegativities here are whole numbers: the Pauling value times
+100, so hydrogen is 220, carbon 255, oxygen 344, fluorine 398,
+chlorine 316, and sodium 93.
+-/
+
+/-- The electronegativity difference of two atoms, from their
+electronegativities times 100: the larger value minus the smaller. -/
+def electronegativityDiff (a b : Nat) : Nat :=
+  if a ≤ b then b - a else a - b
+
+/-- The three bond kinds the electronegativity difference rule
+names. -/
+inductive BondPolarity where
+  | nonpolarCovalent | polarCovalent | ionic
+  deriving DecidableEq, Repr
+
+/-- The bond polarity for two atoms of the given electronegativities
+times 100: difference under 50 is nonpolar covalent, under 170 is
+polar covalent, and 170 or more is ionic. -/
+def bondPolarity (a b : Nat) : BondPolarity :=
+  if electronegativityDiff a b < 50 then .nonpolarCovalent
+  else if electronegativityDiff a b < 170 then .polarCovalent
+  else .ionic
+
+/-- The electronegativity difference does not depend on the order of
+the two atoms. -/
+theorem electronegativityDiff_comm (a b : Nat) :
+    electronegativityDiff a b = electronegativityDiff b a := by
+  unfold electronegativityDiff
+  by_cases h : a ≤ b <;> by_cases h2 : b ≤ a
+  · have hab : a = b := Nat.le_antisymm h h2
+    subst hab
+    rw [ite_eq_left (Nat.le_refl _)]
+  · rw [ite_eq_left h, ite_eq_right h2]
+  · rw [ite_eq_right h, ite_eq_left h2]
+  · exact absurd (Nat.le_of_not_ge h2) h
+
+/-- An atom against itself has electronegativity difference zero. -/
+theorem electronegativityDiff_self (a : Nat) :
+    electronegativityDiff a a = 0 := by
+  simp [electronegativityDiff]
+
+/-- A bond between two atoms of the same element is nonpolar
+covalent, since the difference is zero. -/
+theorem bondPolarity_same (a : Nat) :
+    bondPolarity a a = .nonpolarCovalent := by
+  unfold bondPolarity
+  rw [electronegativityDiff_self]
+  rfl
+
+/-- The hydrogen molecule bond, hydrogen 220 against hydrogen 220,
+is nonpolar covalent. -/
+theorem bondPolarity_hydrogen : bondPolarity 220 220 = .nonpolarCovalent :=
+  bondPolarity_same 220
+
+/-- A carbon to hydrogen bond, carbon 255 against hydrogen 220, has
+difference 35 and is nonpolar covalent. -/
+theorem bondPolarity_carbon_hydrogen :
+    bondPolarity 255 220 = .nonpolarCovalent := rfl
+
+/-- An oxygen to hydrogen bond, oxygen 344 against hydrogen 220, has
+difference 124 and is polar covalent. -/
+theorem bondPolarity_oxygen_hydrogen :
+    bondPolarity 344 220 = .polarCovalent := rfl
+
+/-- A sodium to chlorine bond, sodium 93 against chlorine 316, has
+difference 223 and is ionic. -/
+theorem bondPolarity_sodium_chlorine :
+    bondPolarity 93 316 = .ionic := rfl
+
+/-- The electronegativity difference never exceeds the sum of the
+two electronegativities. -/
+theorem electronegativityDiff_le_add (a b : Nat) :
+    electronegativityDiff a b ≤ a + b := by
+  unfold electronegativityDiff
+  by_cases h : a ≤ b
+  · rw [ite_eq_left h]; omega
+  · rw [ite_eq_right h]; omega
+
+/-! ## Problem 19: Resonance forms count
+
+Some molecules cannot be drawn with a single Lewis structure: the
+same arrangement of atoms has several equivalent structures, called
+resonance forms, which differ only in where a double bond or a lone
+pair sits. The count is the number of equivalent placements. The
+carbonate ion has three equivalent oxygens for its one double bond,
+so it has 3 forms; the nitrate ion likewise has 3; ozone has two
+equivalent ends for its double bond, so 2 forms; and benzene has
+the 2 alternating double bond patterns of its ring.
+-/
+
+/-- The number of resonance forms in a list of forms, one entry per
+form, where each entry names the position of the double bond in
+that form. -/
+def resonanceCount : List Nat → Nat
+  | [] => 0
+  | _ :: rest => 1 + resonanceCount rest
+
+/-- The resonance forms of the carbonate ion: the double bond can
+sit on any of its three oxygens, positions 0, 1, and 2. -/
+def carbonateForms : List Nat := [0, 1, 2]
+
+/-- The resonance forms of the nitrate ion: the double bond can sit
+on any of its three oxygens. -/
+def nitrateForms : List Nat := [0, 1, 2]
+
+/-- The resonance forms of ozone: the double bond can sit at either
+end of the molecule. -/
+def ozoneForms : List Nat := [0, 1]
+
+/-- The two alternating double bond patterns of benzene. -/
+def benzeneForms : List Nat := [0, 1]
+
+theorem resonanceCount_carbonate : resonanceCount carbonateForms = 3 := rfl
+
+theorem resonanceCount_nitrate : resonanceCount nitrateForms = 3 := rfl
+
+theorem resonanceCount_ozone : resonanceCount ozoneForms = 2 := rfl
+
+theorem resonanceCount_benzene : resonanceCount benzeneForms = 2 := rfl
+
+/-- Joining two lists of resonance forms adds their counts: forms
+add when lists of placements are combined. -/
+theorem resonanceCount_append (xs ys : List Nat) :
+    resonanceCount (xs ++ ys) = resonanceCount xs + resonanceCount ys := by
+  induction xs with
+  | nil => simp [resonanceCount]
+  | cons c rest ih => simp [resonanceCount, ih, Nat.add_assoc]
+
+/-- A molecule with at least one listed form has a positive
+resonance form count. -/
+theorem resonanceCount_pos (x : Nat) (rest : List Nat) :
+    0 < resonanceCount (x :: rest) := by
+  have h : resonanceCount (x :: rest) = 1 + resonanceCount rest := rfl
+  omega
+
+/-! ## Problem 20: Hybrid orbital count
+
+When an atom bonds, its s and p orbitals can mix into hybrid
+orbitals, one hybrid for each electron domain of the atom. Two
+domains use one s and one p orbital, named sp, giving 2 hybrids;
+three domains use one s and two p orbitals, named sp2, giving 3
+hybrids; and four domains use one s and three p orbitals, named
+sp3, giving 4 hybrids. So the hybrid orbital count always equals
+the electron domain count.
+-/
+
+/-- The hybridisation names for the common domain counts, plus a
+fallback for counts this floor does not name. -/
+inductive Hybridisation where
+  | sp | sp2 | sp3 | sp3d | sp3d2 | otherHybridisation
+  deriving DecidableEq, Repr
+
+/-- The hybridisation for the given electron domain count. -/
+def hybridisation : Nat → Hybridisation
+  | 2 => .sp
+  | 3 => .sp2
+  | 4 => .sp3
+  | 5 => .sp3d
+  | 6 => .sp3d2
+  | _ => .otherHybridisation
+
+/-- The p orbitals used by an atom with the given domain count: one
+s orbital is always used, and every remaining domain takes one p
+orbital, so the p count is the domain count minus one. -/
+def pOrbitalsUsed (domains : Nat) : Nat :=
+  domains - 1
+
+/-- The hybrid orbitals formed by an atom with the given domain
+count: the one s orbital plus the p orbitals it uses. -/
+def hybridOrbitalCount (domains : Nat) : Nat :=
+  1 + pOrbitalsUsed domains
+
+/-- The carbon of ethyne has two domains: sp hybridisation and 2
+hybrid orbitals. -/
+theorem hybridisation_ethyne : hybridisation 2 = .sp := rfl
+
+theorem hybridOrbitalCount_ethyne : hybridOrbitalCount 2 = 2 := rfl
+
+/-- The carbon of ethene has three domains: sp2 hybridisation and 3
+hybrid orbitals. -/
+theorem hybridisation_ethene : hybridisation 3 = .sp2 := rfl
+
+theorem hybridOrbitalCount_ethene : hybridOrbitalCount 3 = 3 := rfl
+
+/-- The carbon of methane has four domains: sp3 hybridisation and 4
+hybrid orbitals. -/
+theorem hybridisation_methane : hybridisation 4 = .sp3 := rfl
+
+theorem hybridOrbitalCount_methane : hybridOrbitalCount 4 = 4 := rfl
+
+/-- The hybrid orbital count equals the electron domain count, for
+every atom with at least one domain: one hybrid orbital is formed
+for each domain. -/
+theorem hybridOrbitalCount_eq_domains (domains : Nat)
+    (h : 1 ≤ domains) :
+    hybridOrbitalCount domains = domains := by
+  unfold hybridOrbitalCount pOrbitalsUsed
+  exact Nat.add_sub_cancel' h
+
+/-- An sp3 atom uses all three of its p orbitals, so none of its p
+orbitals is left unhybridised. -/
+theorem pOrbitalsUsed_sp3 : pOrbitalsUsed 4 = 3 := rfl
+
+/-- The p orbitals used never exceed the domain count. -/
+theorem pOrbitalsUsed_le (domains : Nat) :
+    pOrbitalsUsed domains ≤ domains :=
+  Nat.sub_le domains 1
+
 end Chemistry.Core
