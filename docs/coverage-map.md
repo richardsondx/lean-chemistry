@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 44. Other Lean work covers 4. Neither covers (the gap) 2. Total 50.
+Counts: Science in Lean covers 46. Other Lean work covers 4. Neither covers (the gap) 0. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -87,8 +87,8 @@ Counts: Science in Lean covers 44. Other Lean work covers 4. Neither covers (the
 | 46 | Ligand field splitting order | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03-wave3, ligandFieldStrength, splittingEnergy, isStrongField, ligandFieldStrength_carbonMonoxide, ligandFieldStrength_aqua_lt_cyanide, splittingEnergy_cyanide, splittingEnergy_mono, isStrongField_cyanide |
 | 47 | Langmuir adsorption isotherm | Other Lean work covers | ATOMS Lab LeanChemicalTheories, Langmuir and BET adsorption formalised in Lean, AIChE 2022 record and ulam.ai survey, checked 2 Dec 2026 |
 | 48 | BET surface area from an isotherm | Other Lean work covers | LeanBET, verified BET analysis pipeline in Lean 4, Josephson lab paper record, checked 2 Dec 2026 |
-| 49 | Titration curve midpoint | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 50 | Polymer chain length average | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 49 | Titration curve midpoint | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03-wave5, titrationMidpointVolume, IsTitrationMidpoint, midpointPHHundredths, titrationMidpointVolume_example, titrationMidpointVolume_forty, titrationMidpointVolume_double, titrationMidpointVolume_le, isTitrationMidpoint_midpointVolume, titrationMidpoint_unique, midpointPHHundredths_acetic, midpointPHHundredths_eq_pKa |
+| 50 | Polymer chain length average | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03-wave5, totalChains, totalMonomerUnits, totalSquaredUnits, numberAverageChainLength, weightAverageChainLength, numberAverageMolarMass, examplePolymerDistribution, totalChains_example, totalMonomerUnits_example, numberAverageChainLength_example, weightAverageChainLength_example, numberAverageMolarMass_example, totalChains_append, totalMonomerUnits_append, numberAverageChainLength_uniform, weightAverageChainLength_uniform, numberAverageMolarMass_uniform |
 
 ## Counting rule
 
