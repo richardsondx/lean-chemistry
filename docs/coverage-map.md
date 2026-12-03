@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 40. Other Lean work covers 4. Neither covers (the gap) 6. Total 50.
+Counts: Science in Lean covers 44. Other Lean work covers 4. Neither covers (the gap) 2. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -76,15 +76,15 @@ Counts: Science in Lean covers 40. Other Lean work covers 4. Neither covers (the
 | 40 | Beer-Lambert absorbance | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03, absorbance, absorbance_example, absorbance_example_two, absorbance_zero_concentration, absorbance_zero_path, absorbance_double_concentration, absorbance_double_path, absorbance_mono_concentration, absorbance_mono_path, absorbance_mul_comm |
 | 41 | NMR signal splitting | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03, nmrPeakCount, nmrMultiplicity, nmrPeakCount_singlet, nmrMultiplicity_singlet, nmrPeakCount_doublet, nmrPeakCount_triplet, nmrPeakCount_quartet, nmrMultiplicity_quartet, nmrPeakCount_pos, nmrPeakCount_mono, nmrPeakCount_succ, nmrPeakCount_sub_one |
 | 42 | Mass spectrum isotope pattern | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03, chlorinePeakHeight, brominePeakHeight, isotopePeakMass, carbon13PeakPerThousand, chlorinePeakHeight_main, chlorinePeakHeight_plus_two, chlorinePeakHeight_ratio, chlorinePeakHeight_total, brominePeakHeight_equal, isotopePeakMass_chlorine_main, isotopePeakMass_chlorine_plus_two, isotopePeakMass_mono, carbon13PeakPerThousand_six, carbon13PeakPerThousand_mono |
-| 43 | Chromatography retention order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 43 | Chromatography retention order | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03-wave3, adjustedRetentionTime, retentionFactor, elutesBefore, adjustedRetentionTime_example, retentionFactor_example, adjustedRetentionTime_mono, adjustedRetentionTime_eq_zero_iff |
 
 ## Organic, inorganic and surface chemistry (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 44 | Substitution versus elimination | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 45 | Coordination complex geometry | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 46 | Ligand field splitting order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 44 | Substitution versus elimination | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03-wave3, favouredPathway, favouredPathway_primary_strongNucleophile, favouredPathway_tertiary_strongNucleophile, favouredPathway_bulkyBase, favouredPathway_weakNucleophile |
+| 45 | Coordination complex geometry | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03-wave3, donorAtomCount, coordinationGeometry, donorAtomCount_three_bidentate, donorAtomCount_bidentate, coordinationGeometry_six, coordinationGeometry_four_squarePlanar, coordinationGeometry_three_bidentate |
+| 46 | Ligand field splitting order | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-03-wave3, ligandFieldStrength, splittingEnergy, isStrongField, ligandFieldStrength_carbonMonoxide, ligandFieldStrength_aqua_lt_cyanide, splittingEnergy_cyanide, splittingEnergy_mono, isStrongField_cyanide |
 | 47 | Langmuir adsorption isotherm | Other Lean work covers | ATOMS Lab LeanChemicalTheories, Langmuir and BET adsorption formalised in Lean, AIChE 2022 record and ulam.ai survey, checked 2 Dec 2026 |
 | 48 | BET surface area from an isotherm | Other Lean work covers | LeanBET, verified BET analysis pipeline in Lean 4, Josephson lab paper record, checked 2 Dec 2026 |
 | 49 | Titration curve midpoint | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
