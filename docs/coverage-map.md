@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 20. Other Lean work covers 4. Neither covers (the gap) 26. Total 50.
+Counts: Science in Lean covers 24. Other Lean work covers 4. Neither covers (the gap) 22. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -39,16 +39,16 @@ Counts: Science in Lean covers 20. Other Lean work covers 4. Neither covers (the
 | 18 | Bond polarity from electronegativity | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave5, electronegativityDiff, bondPolarity, electronegativityDiff_comm, electronegativityDiff_self, bondPolarity_same, bondPolarity_carbon_hydrogen, bondPolarity_oxygen_hydrogen, bondPolarity_sodium_chlorine, electronegativityDiff_le_add |
 | 19 | Resonance forms count | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave5, resonanceCount, carbonateForms, nitrateForms, ozoneForms, benzeneForms, resonanceCount_carbonate, resonanceCount_nitrate, resonanceCount_ozone, resonanceCount_benzene, resonanceCount_append |
 | 20 | Hybrid orbital count | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave5, hybridisation, pOrbitalsUsed, hybridOrbitalCount, hybridisation_ethyne, hybridisation_ethene, hybridisation_methane, hybridOrbitalCount_ethyne, hybridOrbitalCount_ethene, hybridOrbitalCount_methane, hybridOrbitalCount_eq_domains |
-| 21 | Born-Haber lattice energy cycle | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 21 | Born-Haber lattice energy cycle | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave6, latticeFormationEnergy, bornHaberStepTotal, latticeFormationEnergy_sodiumChloride, latticeFormationEnergy_potassiumChloride, latticeFormation_add_steps, latticeFormationEnergy_add_formation, latticeFormationEnergy_sodiumChloride_neg |
 
 ## Thermodynamics and equilibrium (8)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
 | 22 | Ideal gas law | Other Lean work covers | Physlib, Thermodynamics.IdealGas module, module list checked at physlib.io on 2 Dec 2026 |
-| 23 | Enthalpy of reaction, Hess law | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 24 | Entropy change sign rules | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 25 | Gibbs energy and spontaneity | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 23 | Enthalpy of reaction, Hess law | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave6, hessStepTotal, reactionEnthalpy, hessStepTotal_example, reactionEnthalpy_methaneCombustion, reactionEnthalpy_self, hessStepTotal_append, reactionEnthalpy_eq_hessRoute, reactionEnthalpy_neg_of_lt |
+| 24 | Entropy change sign rules | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave6, EntropyChangeSign, entropyChange, entropyChangeSign, gasMoleEntropySign, entropyChange_example, entropyChangeSign_increase_example, entropyChangeSign_decrease_example, gasMoleEntropySign_ammoniaSynthesis, entropyChange_pos_of_lt, entropyChange_neg_of_lt, entropyChangeSign_eq |
+| 25 | Gibbs energy and spontaneity | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave6, Spontaneity, gibbsEnergy, IsSpontaneous, spontaneity, gibbsEnergy_example, spontaneity_spontaneous_example, spontaneity_nonspontaneous_example, spontaneity_equilibrium_example, gibbsEnergy_eq_zero_of_eq, isSpontaneous_of_neg_pos, gibbsEnergy_le_of_temp_le |
 | 26 | Equilibrium constant from Gibbs energy | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 27 | Le Chatelier shift | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 28 | pH of a strong acid | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
