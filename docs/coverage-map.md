@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 16. Other Lean work covers 4. Neither covers (the gap) 30. Total 50.
+Counts: Science in Lean covers 20. Other Lean work covers 4. Neither covers (the gap) 26. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -35,10 +35,10 @@ Counts: Science in Lean covers 16. Other Lean work covers 4. Neither covers (the
 |---|---|---|---|
 | 15 | Bond pair counts, single, double, triple | Science in Lean covers | richardsondx/lean-chemistry, Floor.lean landed file, BondType.pairs with proved values for single and triple bonds |
 | 16 | Lewis structure octet count | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave4, lewisElectronsAround, HasOctet, hydrogenElectronsAround, hasOctet_water_oxygen, hasOctet_methane_carbon, hasOctet_ammonia_nitrogen, hydrogenElectronsAround_one, lewisElectronsAround_comm, hasOctet_of_pairs_four, lewisElectronsAround_zero |
-| 17 | VSEPR shape from electron domains | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 18 | Bond polarity from electronegativity | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 19 | Resonance forms count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 20 | Hybrid orbital count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 17 | VSEPR shape from electron domains | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave5, electronDomains, vseprShape, idealBondAngle, vseprShape_carbonDioxide, vseprShape_methane, vseprShape_ammonia, vseprShape_water, vseprShape_sulfurHexafluoride, electronDomains_comm |
+| 18 | Bond polarity from electronegativity | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave5, electronegativityDiff, bondPolarity, electronegativityDiff_comm, electronegativityDiff_self, bondPolarity_same, bondPolarity_carbon_hydrogen, bondPolarity_oxygen_hydrogen, bondPolarity_sodium_chlorine, electronegativityDiff_le_add |
+| 19 | Resonance forms count | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave5, resonanceCount, carbonateForms, nitrateForms, ozoneForms, benzeneForms, resonanceCount_carbonate, resonanceCount_nitrate, resonanceCount_ozone, resonanceCount_benzene, resonanceCount_append |
+| 20 | Hybrid orbital count | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave5, hybridisation, pOrbitalsUsed, hybridOrbitalCount, hybridisation_ethyne, hybridisation_ethene, hybridisation_methane, hybridOrbitalCount_ethyne, hybridOrbitalCount_ethene, hybridOrbitalCount_methane, hybridOrbitalCount_eq_domains |
 | 21 | Born-Haber lattice energy cycle | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
 ## Thermodynamics and equilibrium (8)
