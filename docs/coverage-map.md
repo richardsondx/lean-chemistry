@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-chemistry.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 24. Other Lean work covers 4. Neither covers (the gap) 22. Total 50.
+Counts: Science in Lean covers 28. Other Lean work covers 4. Neither covers (the gap) 18. Total 50.
 
 ## Units, amounts and formulas (7)
 
@@ -49,10 +49,10 @@ Counts: Science in Lean covers 24. Other Lean work covers 4. Neither covers (the
 | 23 | Enthalpy of reaction, Hess law | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave6, hessStepTotal, reactionEnthalpy, hessStepTotal_example, reactionEnthalpy_methaneCombustion, reactionEnthalpy_self, hessStepTotal_append, reactionEnthalpy_eq_hessRoute, reactionEnthalpy_neg_of_lt |
 | 24 | Entropy change sign rules | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave6, EntropyChangeSign, entropyChange, entropyChangeSign, gasMoleEntropySign, entropyChange_example, entropyChangeSign_increase_example, entropyChangeSign_decrease_example, gasMoleEntropySign_ammoniaSynthesis, entropyChange_pos_of_lt, entropyChange_neg_of_lt, entropyChangeSign_eq |
 | 25 | Gibbs energy and spontaneity | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave6, Spontaneity, gibbsEnergy, IsSpontaneous, spontaneity, gibbsEnergy_example, spontaneity_spontaneous_example, spontaneity_nonspontaneous_example, spontaneity_equilibrium_example, gibbsEnergy_eq_zero_of_eq, isSpontaneous_of_neg_pos, gibbsEnergy_le_of_temp_le |
-| 26 | Equilibrium constant from Gibbs energy | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 27 | Le Chatelier shift | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 28 | pH of a strong acid | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 29 | Buffer pH, Henderson-Hasselbalch | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 26 | Equilibrium constant from Gibbs energy | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave7, EquilibriumFavour, EquilibriumRelation, equilibriumFavour, equilibriumRelation_example, standardGibbs_neg_of_lnK_pos, equilibriumRelation_zero_of_lnK_zero, equilibriumFavour_products_example, equilibriumFavour_balanced_example, equilibriumFavour_reactants_example, equilibriumFavour_products_of_neg, equilibriumFavour_reactants_of_pos |
+| 27 | Le Chatelier shift | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave7, ShiftDirection, Disturbance, shiftOnDisturbance, pressureShift, shiftOnDisturbance_addReactant, shiftOnDisturbance_addProduct, shiftOnDisturbance_removeReactant, shiftOnDisturbance_removeProduct, pressureShift_ammoniaSynthesis, pressureShift_decomposition, pressureShift_equal, pressureShift_forward_of_lt, pressureShift_reverse_of_lt |
+| 28 | pH of a strong acid | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave7, hydrogenIonPower, strongAcidPH, strongAcidPH_tenth, strongAcidPH_hundredth, strongAcidPH_thousandth, strongAcidPH_eq_hydrogenIonPower, strongAcidPH_dilute, strongAcidPH_lt_of_lt, strongAcidPH_acidic_of_lt_seven |
+| 29 | Buffer pH, Henderson-Hasselbalch | Science in Lean covers | richardsondx/lean-chemistry, Core.lean file on branch steward/coverage-2026-12-02-wave7, bufferPHHundredths, aceticAcidPKaHundredths, bufferPHHundredths_acetic_equal, bufferPHHundredths_acetic_tenfoldBase, bufferPHHundredths_acetic_tenfoldAcid, bufferPHHundredths_eq_pKa_of_equal, bufferPHHundredths_add_power, bufferPHHundredths_mono, bufferPHHundredths_sub |
 
 ## Kinetics and electrochemistry (7)
 
