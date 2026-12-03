@@ -1342,4 +1342,311 @@ theorem gibbsEnergy_le_of_temp_le (enthalpy t1 t2 entropy : Int)
     Int.mul_le_mul_of_nonneg_right hT hS
   omega
 
+/-! ## Problem 26: Equilibrium constant from Gibbs energy
+
+The standard Gibbs energy change of a reaction and its equilibrium
+constant are linked by `ΔG° = -RT ln K`, where `R` is the gas
+constant, `T` the temperature, and `ln K` the natural logarithm of
+the equilibrium constant. So a negative standard Gibbs energy means
+`ln K` is positive and `K` is above 1, so the products are favoured
+at equilibrium; a zero standard Gibbs energy means `K = 1`; and a
+positive one means `K` is below 1, so the reactants are favoured.
+Here `RT` and `ln K` are stated in units chosen so that their
+product is in the same energy units as the Gibbs energy.
+-/
+
+/-- The three equilibrium outcomes the sign of the standard Gibbs
+energy names. -/
+inductive EquilibriumFavour where
+  | productsFavoured | balanced | reactantsFavoured
+  deriving DecidableEq, Repr
+
+/-- The equilibrium relation between the standard Gibbs energy
+change, the product `RT` of the gas constant and the temperature,
+and `ln K`, the natural logarithm of the equilibrium constant:
+`ΔG° = -RT ln K`. -/
+def EquilibriumRelation (standardGibbs gasConstantTimesTemp
+    lnEquilibriumConstant : Int) : Prop :=
+  standardGibbs = - gasConstantTimesTemp * lnEquilibriumConstant
+
+/-- The equilibrium outcome read from the standard Gibbs energy
+change: negative favours the products, zero is balanced, and
+positive favours the reactants. -/
+def equilibriumFavour (standardGibbs : Int) : EquilibriumFavour :=
+  if standardGibbs < 0 then .productsFavoured
+  else if standardGibbs = 0 then .balanced
+  else .reactantsFavoured
+
+/-- A standard Gibbs energy of -20 with `RT` of 10 and `ln K` of 2
+satisfies the equilibrium relation: `-10 × 2 = -20`. -/
+theorem equilibriumRelation_example :
+    EquilibriumRelation (-20) 10 2 := rfl
+
+/-- When `RT` and `ln K` are both positive, the standard Gibbs
+energy is negative, so the equilibrium constant is above 1. -/
+theorem standardGibbs_neg_of_lnK_pos (standardGibbs
+    gasConstantTimesTemp lnEquilibriumConstant : Int)
+    (h : EquilibriumRelation standardGibbs gasConstantTimesTemp
+      lnEquilibriumConstant)
+    (hRT : 0 < gasConstantTimesTemp)
+    (hK : 0 < lnEquilibriumConstant) : standardGibbs < 0 := by
+  unfold EquilibriumRelation at h
+  have hprod : 0 < gasConstantTimesTemp * lnEquilibriumConstant :=
+    Int.mul_pos hRT hK
+  have hneg : - gasConstantTimesTemp * lnEquilibriumConstant =
+      - (gasConstantTimesTemp * lnEquilibriumConstant) :=
+    Int.neg_mul _ _
+  omega
+
+/-- When `ln K` is zero, so the equilibrium constant is 1, the
+standard Gibbs energy is zero whatever `RT` is. -/
+theorem equilibriumRelation_zero_of_lnK_zero (gasConstantTimesTemp :
+    Int) :
+    EquilibriumRelation 0 gasConstantTimesTemp 0 := by
+  unfold EquilibriumRelation
+  simp
+
+theorem equilibriumFavour_products_example :
+    equilibriumFavour (-20) = .productsFavoured := by decide
+
+theorem equilibriumFavour_balanced_example :
+    equilibriumFavour 0 = .balanced := by decide
+
+theorem equilibriumFavour_reactants_example :
+    equilibriumFavour 15 = .reactantsFavoured := by decide
+
+/-- A negative standard Gibbs energy favours the products at
+equilibrium. -/
+theorem equilibriumFavour_products_of_neg (standardGibbs : Int)
+    (h : standardGibbs < 0) :
+    equilibriumFavour standardGibbs = .productsFavoured := by
+  unfold equilibriumFavour
+  rw [ite_eq_left h]
+
+/-- A positive standard Gibbs energy favours the reactants at
+equilibrium. -/
+theorem equilibriumFavour_reactants_of_pos (standardGibbs : Int)
+    (h : 0 < standardGibbs) :
+    equilibriumFavour standardGibbs = .reactantsFavoured := by
+  unfold equilibriumFavour
+  have h1 : ¬ standardGibbs < 0 := by omega
+  have h2 : ¬ standardGibbs = 0 := by omega
+  rw [ite_eq_right h1, ite_eq_right h2]
+
+/-! ## Problem 27: Le Chatelier shift
+
+Le Chatelier's principle says a reaction at equilibrium shifts to
+partly undo a disturbance. Adding a reactant shifts the reaction
+forward, toward the products, and adding a product shifts it in
+reverse; removing a reactant shifts it in reverse and removing a
+product shifts it forward. Raising the pressure shifts the reaction
+toward the side with fewer gas moles, and lowering the pressure
+toward the side with more gas moles.
+-/
+
+/-- The three directions a reaction at equilibrium can shift. -/
+inductive ShiftDirection where
+  | forward | reverse | noShift
+  deriving DecidableEq, Repr
+
+/-- The four concentration disturbances a reaction at equilibrium
+can face. -/
+inductive Disturbance where
+  | addReactant | addProduct | removeReactant | removeProduct
+  deriving DecidableEq, Repr
+
+/-- The shift caused by a concentration disturbance: the reaction
+moves to partly undo the change, forward when a reactant is added
+or a product removed, and in reverse when a product is added or a
+reactant removed. -/
+def shiftOnDisturbance : Disturbance → ShiftDirection
+  | .addReactant => .forward
+  | .addProduct => .reverse
+  | .removeReactant => .reverse
+  | .removeProduct => .forward
+
+/-- The shift caused by raising the pressure, read from the gas
+mole counts of the two sides: forward when the products hold fewer
+gas moles, in reverse when they hold more, and no shift when the
+counts are equal. -/
+def pressureShift (productGasMoles reactantGasMoles : Nat) :
+    ShiftDirection :=
+  if productGasMoles < reactantGasMoles then .forward
+  else if reactantGasMoles < productGasMoles then .reverse
+  else .noShift
+
+theorem shiftOnDisturbance_addReactant :
+    shiftOnDisturbance .addReactant = .forward := rfl
+
+theorem shiftOnDisturbance_addProduct :
+    shiftOnDisturbance .addProduct = .reverse := rfl
+
+theorem shiftOnDisturbance_removeReactant :
+    shiftOnDisturbance .removeReactant = .reverse := rfl
+
+theorem shiftOnDisturbance_removeProduct :
+    shiftOnDisturbance .removeProduct = .forward := rfl
+
+/-- Ammonia synthesis turns four gas moles into two, so raising the
+pressure shifts it forward, toward the ammonia. -/
+theorem pressureShift_ammoniaSynthesis :
+    pressureShift 2 4 = .forward := rfl
+
+/-- A decomposition turning two gas moles into four shifts in
+reverse when the pressure is raised. -/
+theorem pressureShift_decomposition :
+    pressureShift 4 2 = .reverse := rfl
+
+/-- Equal gas mole counts on the two sides give no pressure shift. -/
+theorem pressureShift_equal (gasMoles : Nat) :
+    pressureShift gasMoles gasMoles = .noShift := by
+  unfold pressureShift
+  simp
+
+/-- Whenever the products hold fewer gas moles than the reactants,
+raising the pressure shifts the reaction forward. -/
+theorem pressureShift_forward_of_lt (productGasMoles
+    reactantGasMoles : Nat) (h : productGasMoles < reactantGasMoles) :
+    pressureShift productGasMoles reactantGasMoles = .forward := by
+  unfold pressureShift
+  rw [ite_eq_left h]
+
+/-- Whenever the products hold more gas moles than the reactants,
+raising the pressure shifts the reaction in reverse. -/
+theorem pressureShift_reverse_of_lt (productGasMoles
+    reactantGasMoles : Nat) (h : reactantGasMoles < productGasMoles) :
+    pressureShift productGasMoles reactantGasMoles = .reverse := by
+  unfold pressureShift
+  have h1 : ¬ productGasMoles < reactantGasMoles := by omega
+  rw [ite_eq_right h1, ite_eq_left h]
+
+/-! ## Problem 28: pH of a strong acid
+
+The pH of a solution is `-log₁₀ [H⁺]`, the negative base ten
+logarithm of its hydrogen ion concentration in moles per litre. A
+strong acid dissociates completely, so the hydrogen ion
+concentration equals the acid concentration. For a concentration
+that is an exact power of ten, `10⁻ⁿ` moles per litre, the pH is
+exactly `n`: a tenth molar strong acid has pH 1, a hundredth molar
+one has pH 2, and a thousandth molar one has pH 3. A solution is
+acidic exactly when its pH is below 7.
+-/
+
+/-- The hydrogen ion power of a strong acid solution whose acid
+concentration is `10⁻ⁿ` moles per litre: complete dissociation
+makes the hydrogen ion concentration equal to the acid
+concentration, so the hydrogen ion power is `n` itself. -/
+def hydrogenIonPower (acidPower : Nat) : Nat :=
+  acidPower
+
+/-- The pH of a strong acid solution whose hydrogen ion
+concentration is `10⁻ⁿ` moles per litre: the negative base ten
+logarithm of `10⁻ⁿ` is exactly `n`. -/
+def strongAcidPH (hydrogenPower : Nat) : Nat :=
+  hydrogenPower
+
+/-- A tenth molar strong acid, hydrogen ion concentration `10⁻¹`,
+has pH 1. -/
+theorem strongAcidPH_tenth : strongAcidPH 1 = 1 := rfl
+
+/-- A hundredth molar strong acid, hydrogen ion concentration
+`10⁻²`, like 0.01 molar hydrochloric acid, has pH 2. -/
+theorem strongAcidPH_hundredth : strongAcidPH 2 = 2 := rfl
+
+/-- A thousandth molar strong acid, hydrogen ion concentration
+`10⁻³`, has pH 3. -/
+theorem strongAcidPH_thousandth : strongAcidPH 3 = 3 := rfl
+
+/-- The pH of a strong acid is read straight from its acid
+concentration power, because dissociation is complete. -/
+theorem strongAcidPH_eq_hydrogenIonPower (acidPower : Nat) :
+    strongAcidPH (hydrogenIonPower acidPower) = acidPower := rfl
+
+/-- Diluting a strong acid tenfold `k` times over raises its pH by
+exactly `k`: each tenfold dilution adds one power of ten to the
+hydrogen ion power. -/
+theorem strongAcidPH_dilute (hydrogenPower dilutions : Nat) :
+    strongAcidPH (hydrogenPower + dilutions) =
+      strongAcidPH hydrogenPower + dilutions := rfl
+
+/-- A stronger strong acid, with the smaller hydrogen ion power,
+has the lower pH. -/
+theorem strongAcidPH_lt_of_lt (a b : Nat) (h : a < b) :
+    strongAcidPH a < strongAcidPH b := h
+
+/-- A strong acid solution with hydrogen ion power below 7 is
+acidic: its pH is below 7. -/
+theorem strongAcidPH_acidic_of_lt_seven (hydrogenPower : Nat)
+    (h : hydrogenPower < 7) : strongAcidPH hydrogenPower < 7 := h
+
+/-! ## Problem 29: Buffer pH, Henderson-Hasselbalch
+
+A buffer holds a weak acid and its conjugate base together, and
+its pH follows the Henderson-Hasselbalch equation,
+`pH = pKa + log₁₀ ([base] / [acid])`. When the base to acid ratio
+is an exact power of ten, `10ᵏ`, the logarithm term is exactly
+`k`, so the pH is the pKa plus `k`. Equal amounts of base and acid
+give a ratio of 1 and a pH equal to the pKa. Here pH and pKa are
+stated in hundredths, so the pKa of acetic acid, 4.76, is 476.
+-/
+
+/-- The pH of a buffer, in hundredths, from the pKa of its weak
+acid, also in hundredths, and the power of ten `k` of its base to
+acid ratio: `pH = pKa + log₁₀ (10ᵏ) = pKa + k`, with the `k` term
+scaled to hundredths as `100 × k`. -/
+def bufferPHHundredths (pKaHundredths ratioPower : Int) : Int :=
+  pKaHundredths + 100 * ratioPower
+
+/-- The pKa of acetic acid in hundredths: 4.76 stated as 476. -/
+def aceticAcidPKaHundredths : Int := 476
+
+/-- An acetic acid buffer with equal base and acid, ratio `10⁰`,
+has pH equal to its pKa: 4.76, stated as 476 hundredths. -/
+theorem bufferPHHundredths_acetic_equal :
+    bufferPHHundredths aceticAcidPKaHundredths 0 = 476 := rfl
+
+/-- An acetic acid buffer with ten times as much base as acid,
+ratio `10¹`, has pH 5.76, one full unit above its pKa. -/
+theorem bufferPHHundredths_acetic_tenfoldBase :
+    bufferPHHundredths aceticAcidPKaHundredths 1 = 576 := rfl
+
+/-- An acetic acid buffer with ten times as much acid as base,
+ratio `10⁻¹`, has pH 3.76, one full unit below its pKa. -/
+theorem bufferPHHundredths_acetic_tenfoldAcid :
+    bufferPHHundredths aceticAcidPKaHundredths (-1) = 376 := rfl
+
+/-- Equal amounts of base and acid always give a pH equal to the
+pKa, for any weak acid. -/
+theorem bufferPHHundredths_eq_pKa_of_equal (pKaHundredths : Int) :
+    bufferPHHundredths pKaHundredths 0 = pKaHundredths := by
+  unfold bufferPHHundredths
+  simp
+
+/-- Raising the base to acid ratio by one power of ten raises the
+buffer pH by exactly one unit, 100 hundredths. -/
+theorem bufferPHHundredths_add_power (pKaHundredths ratioPower :
+    Int) :
+    bufferPHHundredths pKaHundredths (ratioPower + 1) =
+      bufferPHHundredths pKaHundredths ratioPower + 100 := by
+  unfold bufferPHHundredths
+  omega
+
+/-- A larger base to acid ratio power never lowers the buffer pH:
+the pH grows with the ratio, as the equation states. -/
+theorem bufferPHHundredths_mono (pKaHundredths a b : Int)
+    (h : a ≤ b) :
+    bufferPHHundredths pKaHundredths a ≤
+      bufferPHHundredths pKaHundredths b := by
+  unfold bufferPHHundredths
+  omega
+
+/-- The pH difference of two buffers of the same acid is exactly
+the difference of their ratio powers, in hundredths. -/
+theorem bufferPHHundredths_sub (pKaHundredths a b : Int) :
+    bufferPHHundredths pKaHundredths b -
+        bufferPHHundredths pKaHundredths a =
+      100 * (b - a) := by
+  unfold bufferPHHundredths
+  omega
+
 end Chemistry.Core
