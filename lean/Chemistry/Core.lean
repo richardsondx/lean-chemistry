@@ -2607,4 +2607,311 @@ theorem carbon13PeakPerThousand_mono (a b : Nat) (h : a ≤ b) :
   exact Nat.mul_le_mul_right 11 h
 
 
+/-! ## Problem 43: Chromatography retention order
+
+In chromatography a compound that interacts more strongly with the
+stationary phase spends longer in the column and comes out later.
+The adjusted retention time is the measured retention time minus
+the dead time, the time an unretained compound needs:
+`adjusted = tR - tM`. The retention factor spreads that over the
+dead time: `k = (tR - tM) / tM`. A compound with a larger retention
+time elutes after one with a smaller retention time, so the elution
+order is the order of the retention times.
+-/
+
+/-- The adjusted retention time: the retention time minus the dead
+time. -/
+def adjustedRetentionTime (retentionTime deadTime : Nat) : Nat :=
+  retentionTime - deadTime
+
+/-- The retention factor: the adjusted retention time divided by
+the dead time. -/
+def retentionFactor (retentionTime deadTime : Nat) : Nat :=
+  adjustedRetentionTime retentionTime deadTime / deadTime
+
+/-- Whether the first compound elutes before the second: it does
+exactly when its retention time is the smaller one. -/
+def elutesBefore (first second : Nat) : Bool :=
+  first < second
+
+/-- A compound retained for 12 units with dead time 2 has adjusted
+retention time 10. -/
+theorem adjustedRetentionTime_example :
+    adjustedRetentionTime 12 2 = 10 := rfl
+
+/-- A compound that leaves at the dead time is unretained: its
+adjusted retention time is zero. -/
+theorem adjustedRetentionTime_dead (deadTime : Nat) :
+    adjustedRetentionTime deadTime deadTime = 0 := by
+  unfold adjustedRetentionTime
+  exact Nat.sub_self deadTime
+
+/-- A compound retained for 12 units with dead time 3 has
+retention factor 3. -/
+theorem retentionFactor_example : retentionFactor 12 3 = 3 := rfl
+
+/-- An unretained compound has retention factor zero. -/
+theorem retentionFactor_unretained (deadTime : Nat) :
+    retentionFactor deadTime deadTime = 0 := by
+  unfold retentionFactor
+  rw [adjustedRetentionTime_dead]
+  exact Nat.zero_div deadTime
+
+/-- The compound retained for 5 units elutes before the one
+retained for 9 units, and not after it. -/
+theorem elutesBefore_example : elutesBefore 5 9 = true := rfl
+
+theorem elutesBefore_example_not : elutesBefore 9 5 = false := rfl
+
+/-- A longer retention time gives an adjusted retention time at
+least as large, with the dead time fixed. -/
+theorem adjustedRetentionTime_mono (a b deadTime : Nat) (h : a ≤ b) :
+    adjustedRetentionTime a deadTime ≤
+      adjustedRetentionTime b deadTime :=
+  Nat.sub_le_sub_right h deadTime
+
+/-- The adjusted retention time is zero exactly when the compound
+is unretained, that is, its retention time is at most the dead
+time. -/
+theorem adjustedRetentionTime_eq_zero_iff (retentionTime deadTime : Nat) :
+    adjustedRetentionTime retentionTime deadTime = 0 ↔
+      retentionTime ≤ deadTime := by
+  unfold adjustedRetentionTime
+  omega
+
+/-! ## Problem 44: Substitution versus elimination
+
+A substrate reacting with a reagent follows one of two competing
+pathways: substitution, where the reagent replaces a leaving
+group, or elimination, where a double bond forms instead. The
+floor rule used here reads the substrate class and the reagent
+class. A bulky strong base always favours elimination, since it
+cannot easily reach the carbon to substitute. A weak nucleophile
+favours substitution for every substrate class. A strong small
+nucleophile favours substitution on a primary or secondary
+substrate, and elimination on a tertiary substrate, where
+substitution is blocked by crowding.
+-/
+
+/-- The three substrate classes, by the crowding at the carbon
+that bears the leaving group. -/
+inductive SubstrateClass where
+  | primary | secondary | tertiary
+  deriving DecidableEq, Repr
+
+/-- The three reagent classes this rule reads. -/
+inductive ReagentClass where
+  | strongNucleophile | bulkyBase | weakNucleophile
+  deriving DecidableEq, Repr
+
+/-- The two competing reaction pathways. -/
+inductive ReactionPathway where
+  | substitution | elimination
+  deriving DecidableEq, Repr
+
+/-- The favoured pathway for a substrate class and a reagent
+class, by the rule stated above. -/
+def favouredPathway : SubstrateClass → ReagentClass → ReactionPathway
+  | .primary, .strongNucleophile => .substitution
+  | .primary, .bulkyBase => .elimination
+  | .primary, .weakNucleophile => .substitution
+  | .secondary, .strongNucleophile => .substitution
+  | .secondary, .bulkyBase => .elimination
+  | .secondary, .weakNucleophile => .substitution
+  | .tertiary, .strongNucleophile => .elimination
+  | .tertiary, .bulkyBase => .elimination
+  | .tertiary, .weakNucleophile => .substitution
+
+/-- A primary substrate with a strong nucleophile favours
+substitution. -/
+theorem favouredPathway_primary_strongNucleophile :
+    favouredPathway .primary .strongNucleophile = .substitution := rfl
+
+/-- A secondary substrate with a strong nucleophile favours
+substitution. -/
+theorem favouredPathway_secondary_strongNucleophile :
+    favouredPathway .secondary .strongNucleophile = .substitution := rfl
+
+/-- A tertiary substrate with a strong nucleophile favours
+elimination, since crowding blocks substitution. -/
+theorem favouredPathway_tertiary_strongNucleophile :
+    favouredPathway .tertiary .strongNucleophile = .elimination := rfl
+
+/-- A tertiary substrate with a weak nucleophile favours
+substitution. -/
+theorem favouredPathway_tertiary_weakNucleophile :
+    favouredPathway .tertiary .weakNucleophile = .substitution := rfl
+
+/-- A bulky base favours elimination for every substrate class. -/
+theorem favouredPathway_bulkyBase (substrate : SubstrateClass) :
+    favouredPathway substrate .bulkyBase = .elimination := by
+  cases substrate <;> rfl
+
+/-- A weak nucleophile favours substitution for every substrate
+class. -/
+theorem favouredPathway_weakNucleophile (substrate : SubstrateClass) :
+    favouredPathway substrate .weakNucleophile = .substitution := by
+  cases substrate <;> rfl
+
+/-! ## Problem 45: Coordination complex geometry
+
+The shape of a coordination complex is set by its coordination
+number, the number of donor atoms bound to the central metal.
+Two donor atoms give a linear shape, three a trigonal planar
+shape, five a trigonal bipyramidal shape, and six an octahedral
+shape. Four donor atoms give a tetrahedral shape, except in the
+square planar case, which this floor reads from a separate flag.
+The coordination number itself is the number of ligands times
+the denticity, the donor atoms per ligand: six monodentate
+ligands, three bidentate ligands, and two tridentate ligands all
+give coordination number six.
+-/
+
+/-- The shapes named for the common coordination numbers, plus a
+fallback for numbers this floor does not name. -/
+inductive CoordinationGeometry where
+  | linear | trigonalPlanar | tetrahedral | squarePlanar
+  | trigonalBipyramidal | octahedral | otherGeometry
+  deriving DecidableEq, Repr
+
+/-- The coordination number from a ligand count and a denticity:
+the ligands times the donor atoms per ligand. -/
+def donorAtomCount (ligands denticity : Nat) : Nat :=
+  ligands * denticity
+
+/-- The geometry for a coordination number. The flag marks the
+square planar case at coordination number four. -/
+def coordinationGeometry : Nat → Bool → CoordinationGeometry
+  | 2, _ => .linear
+  | 3, _ => .trigonalPlanar
+  | 4, true => .squarePlanar
+  | 4, false => .tetrahedral
+  | 5, _ => .trigonalBipyramidal
+  | 6, _ => .octahedral
+  | _, _ => .otherGeometry
+
+/-- Six monodentate ligands give coordination number six. -/
+theorem donorAtomCount_six_monodentate : donorAtomCount 6 1 = 6 := rfl
+
+/-- Three bidentate ligands give coordination number six. -/
+theorem donorAtomCount_three_bidentate : donorAtomCount 3 2 = 6 := rfl
+
+/-- Two tridentate ligands give coordination number six. -/
+theorem donorAtomCount_two_tridentate : donorAtomCount 2 3 = 6 := rfl
+
+/-- Bidentate ligands double the ligand count: the donor atom
+count at denticity two is twice the ligand count. -/
+theorem donorAtomCount_bidentate (ligands : Nat) :
+    donorAtomCount ligands 2 = 2 * ligands := by
+  unfold donorAtomCount
+  exact Nat.mul_comm ligands 2
+
+/-- Coordination number two gives a linear shape, and six gives
+an octahedral shape. -/
+theorem coordinationGeometry_two :
+    coordinationGeometry 2 false = .linear := rfl
+
+theorem coordinationGeometry_six :
+    coordinationGeometry 6 false = .octahedral := rfl
+
+/-- Coordination number four gives a tetrahedral shape, and a
+square planar shape when the square planar flag is set. -/
+theorem coordinationGeometry_four :
+    coordinationGeometry 4 false = .tetrahedral := rfl
+
+theorem coordinationGeometry_four_squarePlanar :
+    coordinationGeometry 4 true = .squarePlanar := rfl
+
+/-- Three bidentate ligands give an octahedral complex: the donor
+atom count is six, and six gives the octahedral shape. -/
+theorem coordinationGeometry_three_bidentate :
+    coordinationGeometry (donorAtomCount 3 2) false = .octahedral := rfl
+
+/-! ## Problem 46: Ligand field splitting order
+
+Ligands split the d orbitals of a metal by an amount that grows
+with the ligand field strength. The spectrochemical series orders
+the common ligands from weakest to strongest field: iodide,
+bromide, chloride, fluoride, hydroxide, water, ammonia,
+ethylenediamine, cyanide, and carbon monoxide. This floor gives
+them the strengths 1 to 10 in that order. The splitting energy is
+the strength times a unit, so a stronger field ligand always
+gives a splitting at least as large. Ligands of strength 8 or
+more, ethylenediamine, cyanide, and carbon monoxide here, count
+as strong field ligands.
+-/
+
+/-- The common ligands of the spectrochemical series, listed from
+weakest to strongest field. -/
+inductive Ligand where
+  | iodide | bromide | chloride | fluoride | hydroxide | aqua
+  | ammonia | ethylenediamine | cyanide | carbonMonoxide
+  deriving DecidableEq, Repr
+
+/-- The ligand field strength of each ligand: its place in the
+spectrochemical series, from 1 for iodide to 10 for carbon
+monoxide. -/
+def ligandFieldStrength : Ligand → Nat
+  | .iodide => 1
+  | .bromide => 2
+  | .chloride => 3
+  | .fluoride => 4
+  | .hydroxide => 5
+  | .aqua => 6
+  | .ammonia => 7
+  | .ethylenediamine => 8
+  | .cyanide => 9
+  | .carbonMonoxide => 10
+
+/-- The d orbital splitting energy for a ligand, in units of the
+given unit size: the ligand field strength times the unit. -/
+def splittingEnergy (ligand : Ligand) (unit : Nat) : Nat :=
+  ligandFieldStrength ligand * unit
+
+/-- Whether a ligand is a strong field ligand: its strength is
+8 or more. -/
+def isStrongField (ligand : Ligand) : Bool :=
+  8 ≤ ligandFieldStrength ligand
+
+/-- Iodide is the weakest field ligand in the series, with
+strength 1, and carbon monoxide is the strongest, with
+strength 10. -/
+theorem ligandFieldStrength_iodide : ligandFieldStrength .iodide = 1 := rfl
+
+theorem ligandFieldStrength_carbonMonoxide :
+    ligandFieldStrength .carbonMonoxide = 10 := rfl
+
+/-- The series order at two places: water is a stronger field
+ligand than iodide, and cyanide is a stronger field ligand than
+water. -/
+theorem ligandFieldStrength_iodide_lt_aqua :
+    ligandFieldStrength .iodide < ligandFieldStrength .aqua := by decide
+
+theorem ligandFieldStrength_aqua_lt_cyanide :
+    ligandFieldStrength .aqua < ligandFieldStrength .cyanide := by decide
+
+/-- Cyanide at unit 100 gives a splitting energy of 900. -/
+theorem splittingEnergy_cyanide : splittingEnergy .cyanide 100 = 900 := rfl
+
+/-- Every ligand in the series has a positive field strength. -/
+theorem ligandFieldStrength_pos (ligand : Ligand) :
+    0 < ligandFieldStrength ligand := by
+  cases ligand <;> decide
+
+/-- A ligand with strength at most another gives a splitting
+energy at most the other splitting energy, at the same unit. -/
+theorem splittingEnergy_mono (a b : Ligand) (unit : Nat)
+    (h : ligandFieldStrength a ≤ ligandFieldStrength b) :
+    splittingEnergy a unit ≤ splittingEnergy b unit :=
+  Nat.mul_le_mul_right unit h
+
+/-- Cyanide and carbon monoxide are strong field ligands, and
+water is not. -/
+theorem isStrongField_cyanide : isStrongField .cyanide = true := rfl
+
+theorem isStrongField_carbonMonoxide :
+    isStrongField .carbonMonoxide = true := rfl
+
+theorem isStrongField_aqua : isStrongField .aqua = false := rfl
+
 end Chemistry.Core
