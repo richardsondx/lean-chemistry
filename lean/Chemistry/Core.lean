@@ -1649,4 +1649,354 @@ theorem bufferPHHundredths_sub (pKaHundredths a b : Int) :
   unfold bufferPHHundredths
   omega
 
+/-! ## Problem 30: Rate law order from data
+
+The rate law of a reaction states the rate as the rate constant
+times each concentration raised to its order:
+`rate = k [A]^a [B]^b`. The overall order is the sum of the orders.
+The orders are found from data, not from the equation: doubling one
+concentration while the others stay fixed multiplies the rate by
+`2^order` for that reactant, so a doubled rate means first order in
+that reactant, a quadrupled rate means second order, and an
+unchanged rate means order zero.
+-/
+
+/-- The rate of a reaction in one reactant: the rate constant times
+the concentration raised to the order in that reactant. -/
+def rateLaw (rateConstant concentration order : Nat) : Nat :=
+  rateConstant * concentration ^ order
+
+/-- The rate of a reaction in two reactants: the rate constant
+times each concentration raised to its own order. -/
+def rateLawTwo (rateConstant concA concB orderA orderB : Nat) : Nat :=
+  rateConstant * concA ^ orderA * concB ^ orderB
+
+/-- The overall order of a two reactant rate law: the sum of the
+two orders. -/
+def overallOrder (orderA orderB : Nat) : Nat :=
+  orderA + orderB
+
+/-- A first order rate: rate constant 2 and concentration 3 give a
+rate of 6. -/
+theorem rateLaw_firstOrder_example : rateLaw 2 3 1 = 6 := rfl
+
+/-- A second order rate: rate constant 2 and concentration 3 give a
+rate of 18. -/
+theorem rateLaw_secondOrder_example : rateLaw 2 3 2 = 18 := rfl
+
+/-- A reaction first order in one reactant and second order in
+another is third order overall. -/
+theorem overallOrder_example : overallOrder 1 2 = 3 := rfl
+
+/-- Order zero in a reactant means the rate does not depend on its
+concentration at all: the rate is just the rate constant. -/
+theorem rateLaw_zero_order (rateConstant concentration : Nat) :
+    rateLaw rateConstant concentration 0 = rateConstant := by
+  simp [rateLaw]
+
+/-- Doubling the concentration multiplies the rate by `2^order`:
+this is the data rule that reads the order off an experiment. -/
+theorem rateLaw_doubling (rateConstant concentration order : Nat) :
+    rateLaw rateConstant (2 * concentration) order =
+      2 ^ order * rateLaw rateConstant concentration order := by
+  unfold rateLaw
+  rw [Nat.mul_pow]
+  simp [Nat.mul_assoc, Nat.mul_comm]
+
+/-- The first order case of the doubling rule: doubling the
+concentration of a first order reactant doubles the rate. -/
+theorem rateLaw_doubling_first (rateConstant concentration : Nat) :
+    rateLaw rateConstant (2 * concentration) 1 =
+      2 * rateLaw rateConstant concentration 1 := by
+  simp [rateLaw, Nat.mul_assoc, Nat.mul_comm]
+
+/-- The factor by which doubling a concentration multiplies the
+rate, for a reactant of the given order: `2^order`. -/
+def doublingFactor (order : Nat) : Nat :=
+  2 ^ order
+
+theorem doublingFactor_zero : doublingFactor 0 = 1 := rfl
+
+theorem doublingFactor_one : doublingFactor 1 = 2 := rfl
+
+theorem doublingFactor_two : doublingFactor 2 = 4 := rfl
+
+/-- The data pattern of an order: an initial rate and the rate
+after doubling the concentration match the order exactly when the
+doubled rate is `2^order` times the initial rate. -/
+def OrderMatchesDoubling (initialRate doubledRate order : Nat) :
+    Prop :=
+  doubledRate = doublingFactor order * initialRate
+
+/-- Rates 3 then 6 on doubling match first order. -/
+theorem orderMatchesDoubling_first : OrderMatchesDoubling 3 6 1 :=
+  rfl
+
+/-- Rates 3 then 12 on doubling match second order. -/
+theorem orderMatchesDoubling_second : OrderMatchesDoubling 3 12 2 :=
+  rfl
+
+/-- Rates 5 then 5 on doubling match order zero. -/
+theorem orderMatchesDoubling_zero : OrderMatchesDoubling 5 5 0 :=
+  rfl
+
+/-- Data that matches first order has its doubled rate equal to
+twice its initial rate. -/
+theorem doubledRate_eq_two_mul (initialRate doubledRate : Nat)
+    (h : OrderMatchesDoubling initialRate doubledRate 1) :
+    doubledRate = 2 * initialRate := h
+
+/-! ## Problem 31: Half-life of a first order reaction
+
+The half-life of a first order reaction is the time for the amount
+to fall to half its starting value. It is set by the rate constant
+alone: `t½ = ln 2 / k`. It does not depend on the starting amount,
+so every half-life period halves whatever amount is present: after
+`n` periods the amount is the starting amount divided by `2^n`.
+Here `ln 2` is stated in thousandths as 693, in the scaled form
+this floor uses.
+-/
+
+/-- The natural logarithm of 2 in thousandths: 0.693 stated as
+693. -/
+def lnTwoThousandths : Nat := 693
+
+/-- The half-life of a first order reaction: `ln 2` divided by the
+rate constant, with both stated in scaled units. The starting
+amount does not appear: the half-life is the same for every
+starting amount. -/
+def halfLife (lnTwo rateConstant : Nat) : Nat :=
+  lnTwo / rateConstant
+
+/-- A rate constant of 3, in the scaled units, with `ln 2` at 693
+thousandths gives a half-life of 231. -/
+theorem halfLife_example : halfLife lnTwoThousandths 3 = 231 := rfl
+
+/-- The half-life times the rate constant gives back `ln 2`, when
+the rate constant divides it evenly: the defining relation
+`t½ × k = ln 2`. -/
+theorem halfLife_mul (lnTwo rateConstant : Nat)
+    (h : rateConstant ∣ lnTwo) :
+    halfLife lnTwo rateConstant * rateConstant = lnTwo :=
+  Nat.div_mul_cancel h
+
+/-- The amount left after the given number of half-life periods:
+the starting amount divided by `2^periods`, since each period
+halves the amount present. -/
+def amountAfterHalfLives (initial periods : Nat) : Nat :=
+  initial / 2 ^ periods
+
+/-- No periods passed leaves the starting amount unchanged. -/
+theorem amountAfterHalfLives_zero (initial : Nat) :
+    amountAfterHalfLives initial 0 = initial := by
+  simp [amountAfterHalfLives]
+
+/-- One half-life period halves the amount: a starting amount of
+100 falls to 50. -/
+theorem amountAfterHalfLives_one_example :
+    amountAfterHalfLives 100 1 = 50 := rfl
+
+/-- Two half-life periods quarter the amount: a starting amount
+of 100 falls to 25. -/
+theorem amountAfterHalfLives_two_example :
+    amountAfterHalfLives 100 2 = 25 := rfl
+
+/-- After one half-life period, exactly half of any even starting
+amount `2 × m` remains, namely `m`: the halving is the same
+whatever the starting amount is. -/
+theorem amountAfterHalfLives_one_halves (amount : Nat) :
+    amountAfterHalfLives (2 * amount) 1 = amount := by
+  simp [amountAfterHalfLives]
+
+/-- The amount left after any number of half-life periods never
+exceeds the starting amount. -/
+theorem amountAfterHalfLives_le (initial periods : Nat) :
+    amountAfterHalfLives initial periods ≤ initial :=
+  Nat.div_le_self initial (2 ^ periods)
+
+/-! ## Problem 32: Arrhenius temperature effect
+
+The Arrhenius equation states the rate constant as
+`k = A exp (-Ea / (R T))`, from the pre-exponential factor `A`, the
+activation energy `Ea`, the gas constant `R`, and the temperature
+`T`. The exponent `Ea / (R T)` shrinks as the temperature rises,
+so the rate constant grows with temperature: a hotter reaction
+runs faster. Here the exponent is stated exactly, and the rate
+constant is stated in the scaled form where each unit of the
+exponent halves the rate constant, the discrete scaled form this
+floor uses for the exponential factor.
+-/
+
+/-- The Arrhenius exponent `Ea / (R T)`: the activation energy
+divided by the gas constant times the temperature, all in scaled
+units. -/
+def arrheniusExponent (activationEnergy gasConstant temperature :
+    Nat) : Nat :=
+  activationEnergy / (gasConstant * temperature)
+
+/-- The rate constant in scaled Arrhenius form: the
+pre-exponential factor divided by `2` raised to the Arrhenius
+exponent, so a larger exponent gives a smaller rate constant. -/
+def arrheniusRate (preExponential activationEnergy gasConstant
+    temperature : Nat) : Nat :=
+  preExponential / 2 ^ arrheniusExponent activationEnergy gasConstant
+    temperature
+
+/-- An activation energy of 1200 with gas constant 1 at
+temperature 300 gives an exponent of 4. -/
+theorem arrheniusExponent_example :
+    arrheniusExponent 1200 1 300 = 4 := rfl
+
+/-- Doubling the temperature from 300 to 600 halves that exponent,
+from 4 to 2. -/
+theorem arrheniusExponent_double_temp :
+    arrheniusExponent 1200 1 600 = 2 := rfl
+
+/-- With pre-exponential factor 800, the exponent 4 at temperature
+300 gives a rate constant of 50, and the exponent 2 at temperature
+600 gives a rate constant of 200: the hotter reaction is faster. -/
+theorem arrheniusRate_example : arrheniusRate 800 1200 1 300 = 50 :=
+  rfl
+
+theorem arrheniusRate_hotter_example :
+    arrheniusRate 800 1200 1 600 = 200 := rfl
+
+/-- Raising the temperature never raises the Arrhenius exponent:
+the exponent at the higher temperature is at most the exponent at
+the lower one. -/
+theorem arrheniusExponent_le_of_temp_le (activationEnergy
+    gasConstant t1 t2 : Nat) (hR : 0 < gasConstant) (hT : 0 < t1)
+    (h : t1 ≤ t2) :
+    arrheniusExponent activationEnergy gasConstant t2 ≤
+      arrheniusExponent activationEnergy gasConstant t1 :=
+  Nat.div_le_div_left (Nat.mul_le_mul_left gasConstant h)
+    (Nat.mul_pos hR hT)
+
+/-- A larger Arrhenius exponent never gives a larger rate
+constant: the rate constant falls as the exponent grows. -/
+theorem arrheniusRate_le_of_exponent_le (preExponential e1 e2 :
+    Nat) (h : e1 ≤ e2) :
+    preExponential / 2 ^ e2 ≤ preExponential / 2 ^ e1 := by
+  apply Nat.div_le_div_left
+  · exact Nat.pow_le_pow_right (by decide) h
+  · exact Nat.pow_pos (by decide)
+
+/-- The Arrhenius temperature effect: raising the temperature
+never lowers the rate constant, so a hotter reaction runs at
+least as fast. -/
+theorem arrheniusRate_mono_temp (preExponential activationEnergy
+    gasConstant t1 t2 : Nat) (hR : 0 < gasConstant) (hT : 0 < t1)
+    (h : t1 ≤ t2) :
+    arrheniusRate preExponential activationEnergy gasConstant t1 ≤
+      arrheniusRate preExponential activationEnergy gasConstant
+        t2 := by
+  unfold arrheniusRate
+  exact arrheniusRate_le_of_exponent_le preExponential _ _
+    (arrheniusExponent_le_of_temp_le activationEnergy gasConstant
+      t1 t2 hR hT h)
+
+/-! ## Problem 33: Catalyst and activation barrier
+
+A catalyst speeds a reaction up by lowering its activation
+energy: it gives the reaction a route over a lower barrier. The
+lowered barrier means a smaller Arrhenius exponent and so a
+larger rate constant, at the same temperature. A catalyst changes
+no amounts of reactants or products, so it leaves the reaction
+enthalpy, and with it the equilibrium, unchanged: it speeds up
+the forward and reverse reactions together.
+-/
+
+/-- The activation energy of the catalysed route: the original
+activation energy minus the lowering the catalyst gives. -/
+def catalysedActivationEnergy (activationEnergy lowering : Nat) :
+    Nat :=
+  activationEnergy - lowering
+
+/-- The Arrhenius exponent of the catalysed route, at the same gas
+constant and temperature as the uncatalysed route. -/
+def catalysedExponent (activationEnergy lowering gasConstant
+    temperature : Nat) : Nat :=
+  arrheniusExponent (catalysedActivationEnergy activationEnergy
+    lowering) gasConstant temperature
+
+/-- The rate constant of the catalysed route, in the same scaled
+Arrhenius form as the uncatalysed route. -/
+def catalysedRate (preExponential activationEnergy lowering
+    gasConstant temperature : Nat) : Nat :=
+  arrheniusRate preExponential
+    (catalysedActivationEnergy activationEnergy lowering) gasConstant
+    temperature
+
+/-- A catalyst that lowers a barrier of 100 by 30 gives a
+catalysed barrier of 70. -/
+theorem catalysedActivationEnergy_example :
+    catalysedActivationEnergy 100 30 = 70 := rfl
+
+/-- The catalysed barrier never exceeds the original barrier. -/
+theorem catalysedActivationEnergy_le (activationEnergy lowering :
+    Nat) :
+    catalysedActivationEnergy activationEnergy lowering ≤
+      activationEnergy :=
+  Nat.sub_le activationEnergy lowering
+
+/-- The catalysed barrier plus the lowering gives back the
+original barrier, when the lowering is at most the barrier: the
+catalyst lowers the same barrier, it does not remove it. -/
+theorem catalysedActivationEnergy_add_lowering (activationEnergy
+    lowering : Nat) (h : lowering ≤ activationEnergy) :
+    catalysedActivationEnergy activationEnergy lowering +
+        lowering =
+      activationEnergy :=
+  Nat.sub_add_cancel h
+
+/-- With activation energy 1200, a lowering of 600, gas constant
+1, and temperature 300, the exponent falls from 4 to 2, and the
+rate constant with pre-exponential factor 800 rises from 50 to
+200: the catalysed reaction is faster at the same temperature. -/
+theorem catalysedExponent_example :
+    catalysedExponent 1200 600 1 300 = 2 := rfl
+
+theorem catalysedRate_example :
+    catalysedRate 800 1200 600 1 300 = 200 := rfl
+
+/-- The catalysed exponent never exceeds the uncatalysed exponent,
+at the same gas constant and temperature. -/
+theorem catalysedExponent_le (activationEnergy lowering gasConstant
+    temperature : Nat) :
+    catalysedExponent activationEnergy lowering gasConstant
+        temperature ≤
+      arrheniusExponent activationEnergy gasConstant temperature :=
+  Nat.div_le_div_right
+    (catalysedActivationEnergy_le activationEnergy lowering)
+
+/-- The catalysed rate constant is at least the uncatalysed rate
+constant, at the same temperature: lowering the barrier speeds
+the reaction up. -/
+theorem catalysedRate_ge (preExponential activationEnergy lowering
+    gasConstant temperature : Nat) :
+    arrheniusRate preExponential activationEnergy gasConstant
+        temperature ≤
+      catalysedRate preExponential activationEnergy lowering
+        gasConstant temperature := by
+  unfold catalysedRate arrheniusRate
+  exact arrheniusRate_le_of_exponent_le preExponential _ _
+    (catalysedExponent_le activationEnergy lowering gasConstant
+      temperature)
+
+/-- The reaction enthalpy stated with a catalyst present: the
+catalyst amount appears in the statement and changes nothing,
+since the enthalpy is the product formation total minus the
+reactant formation total either way. -/
+def enthalpyWithCatalyst (products reactants _catalyst : Int) :
+    Int :=
+  reactionEnthalpy products reactants
+
+/-- A catalyst leaves the reaction enthalpy unchanged, so it
+leaves the equilibrium unchanged as well. -/
+theorem enthalpyWithCatalyst_eq (products reactants catalyst :
+    Int) :
+    enthalpyWithCatalyst products reactants catalyst =
+      reactionEnthalpy products reactants :=
+  rfl
+
 end Chemistry.Core
