@@ -4,13 +4,13 @@
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](https://github.com/leanprover/lean4/releases/tag/v4.36.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Chemistry in Lean: definitions for elements, bonds, reactions, and amounts, stated in Lean, with Lean-checked proofs about them.
+Chemistry in Lean: definitions for elements, bonds, reactions, and amounts, stated in Lean. This library holds Lean-checked proofs for its bench problems. 44 of its 46 bench proofs are standalone.
 
 ## Where it sits
 
 | **UPSTREAM** · [Mathlib](https://github.com/leanprover-community/mathlib4) ↑ |
 | --- |
-| Mathlib is the community mathematics library for Lean: analysis and algebra. This library does not import Mathlib yet. It uses Lean core only. |
+| Mathlib is the community mathematics library for Lean. This library does not import Mathlib. This library covers: analysis and algebra. |
 | **THIS PROGRAM** · [Science in Lean](https://github.com/richardsondx/science-in-lean) |
 | This library is one of the nine libraries of Science in Lean. The floor of chemistry comes first. |
 | **ADJACENT** · [Physics in Lean](https://github.com/richardsondx/physics-in-lean) → · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → · [lean-biology](https://github.com/richardsondx/lean-biology) → · [lean-materials-science](https://github.com/richardsondx/lean-materials-science) → |
@@ -22,7 +22,7 @@ Libraries in this program for this field: 1. This repo is this program's library
 
 The chart sorts the 50 bench problems for chemistry, in 7 subfields. Each problem sits in exactly one set.
 
-- Chemistry in Lean covers 46 of the 50 problems on this program's own chemistry bench. Covers means the repo states the bench task, or a recorded form of that task's class, and proves it. The full rule is in the Coverage section of this README.
+- Chemistry in Lean covers 46 of the 50 problems on this program's own chemistry bench. Covers means the repo states the bench task, or a recorded form of that task's class, and proves it.
 - Other Lean work covers: 4 problems.
 - Neither covers (the gap): 0 problems.
 
