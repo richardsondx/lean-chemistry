@@ -1,5 +1,6 @@
 import Chemistry.Floor
 import Chemistry.Core
+import Chemistry.Definitions
 
 /-!
 # lean-chemistry
